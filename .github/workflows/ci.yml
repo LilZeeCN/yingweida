@@ -42,7 +42,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: npm ci --prefix android-app/tools
       - name: build.sh --oss（证书缺失时脚本会自动生成本地调试证书）
