@@ -10,7 +10,7 @@ An open-source exam-reading and listening app built for Android tablets and styl
 
 [![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-19604e?labelColor=F7F6F0)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/LilZeeCN/yingweida?labelColor=F7F6F0&color=195948&display_name=tag&sort=semver)](../../releases/latest)
-[![CI](actions/workflows/ci.yml/badge.svg?branch=main)](actions/workflows/ci.yml)
+[![CI](https://github.com/LilZeeCN/yingweida/actions/workflows/ci.yml/badge.svg?branch=main?branch=main)](actions/workflows/ci.yml)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-206c56?labelColor=F7F6F0)
 
 [Download APK](../../releases/latest) · [简体中文](README.md) · [Contributing](CONTRIBUTING.md) · [Privacy](PRIVACY.md)
