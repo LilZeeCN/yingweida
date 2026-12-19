@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "source": "KyleBing/english-vocabulary (BSD 3-Clause License)",
+  "books": [
+    {
+      "id": "cet4",
+      "name": "大学四级核心",
+      "shortName": "CET-4",
+      "badge": "四级大纲",
+      "level": "四级 CET-4",
+      "tone": "warm",
+      "desc": "覆盖大学英语四级核心考纲词汇与高频短语，夯实阅读与听力底座。",
+      "count": 4544,
+      "file": "cet4.json",
+      "sizeKB": 414.3
+    },
+    {
+      "id": "cet6",
+      "name": "大学六级高频",
+      "shortName": "CET-6",
+      "badge": "六级大纲",
+      "level": "六级 CET-6",
+      "tone": "amber",
+      "desc": "精选六级真题与长难句高频核心词，针对性提升阅读与选词填空。",
+      "count": 3991,
+      "file": "cet6.json",
+      "sizeKB": 353.4
+    },
+    {
+      "id": "kaoyan",
+      "name": "考研英语大纲",
+      "shortName": "考研",
+      "badge": "考研精选",
+      "level": "考研英语",
+      "tone": "ink",
+      "desc": "涵盖考研英语一/二核心考纲词与熟词僻义，攻克学术外刊长难句。",
+      "count": 5044,
+      "file": "kaoyan.json",
+      "sizeKB": 595.4
+    },
+    {
+      "id": "toefl",
+      "name": "托福核心进阶",
+      "shortName": "TOEFL",
+      "badge": "进阶学术",
+      "level": "TOEFL / 外刊",
+      "tone": "sage",
+      "desc": "学科科普、社会学与自然科学高频词汇，适合高阶外刊与原版精读。",
+      "count": 10366,
+      "file": "toefl.json",
+      "sizeKB": 793.7
+    },
+    {
+      "id": "highschool",
+      "name": "高中核心词汇",
+      "shortName": "高中",
+      "badge": "基础巩固",
+      "level": "高中基础",
+      "tone": "slate",
+      "desc": "快速查漏补缺基础高频动词、形容词与固定搭配，打牢阅读基本功。",
+      "count": 3743,
+      "file": "highschool.json",
+      "sizeKB": 476.8
+    }
+  ]
+}

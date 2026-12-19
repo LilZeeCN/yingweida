@@ -1,0 +1,117 @@
+/* 五幅风景共用一张图。设置样卡和查词窗使用同一定位，不另做缩略图。 */
+:is([data-card-style],[data-card-choice]) {
+  --scene: 0%; --sky: #e1f5f2; --title: #0c3541; --tone: #086478; --light-tone: #8de0ee;
+}
+:is([data-card-style=envelope],[data-card-choice=envelope]) {
+  --scene: 25%; --sky: #fff1e5; --title: #552431; --tone: #9a4051; --light-tone: #ffb1be;
+}
+:is([data-card-style=specimen],[data-card-choice=specimen]) {
+  --scene: 50%; --sky: #e5ede2; --title: #17392d; --tone: #26634c; --light-tone: #9edebb;
+}
+:is([data-card-style=ticket],[data-card-choice=ticket]) {
+  --scene: 75%; --sky: #12243f; --title: #fff2d8; --tone: #334f80; --light-tone: #b8ceff;
+}
+:is([data-card-style=classic],[data-card-choice=classic]) {
+  --scene: 100%; --sky: #fff3db; --title: #342919; --tone: #80522c; --light-tone: #f1c997;
+}
+.ql-landscape {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--sky) url('assets/lexicon-views.webp') center var(--scene) / 100% 500% no-repeat;
+}
+dialog.ql-sheet.ql-lookup {
+  --card-ink: var(--tone); --card-page: var(--desk-face,var(--surface)); --card-text: var(--desk-fg,var(--text));
+  --card-sub: var(--desk-sub,var(--muted)); --wash: color-mix(in srgb,var(--card-ink) 8%,transparent);
+  --hairline: color-mix(in srgb,var(--card-text) 11%,transparent);
+  container-type: inline-size; gap: 0; width: min(514px,94vw); padding: 0; border: 0; border-radius: 30px;
+  color: var(--card-text); background: var(--card-page);
+  box-shadow: 0 0 0 1px #ffffff4d,0 4px 10px #12272018,0 26px 76px -17px #0f271c63;
+}
+[data-theme=dark] dialog.ql-lookup { --card-ink: var(--light-tone); box-shadow: 0 0 0 1px #ffffff24,0 18px 70px #0009; }
+[data-theme=dark] .ql-lookup .ql-landscape { filter: brightness(.82); }
+dialog.ql-sheet.ql-lookup::backdrop { background: #101d264d; backdrop-filter: blur(6px); }
+.ql-lookup button { transition: transform .21s var(--spring,ease),background-color .22s; }
+.ql-lookup button:active:not(:disabled) { transform: scale(.951); }
+.ql-lookup .ql-close-btn,.ql-lookup .ql-pronunciation {
+  color: #192935; background: linear-gradient(125deg,#ffffff9c,transparent 52%,#ffffff47),#ffffff63;
+  box-shadow: inset 0 1px 1px #fffffff0,inset 1px 0 1px #ffffff99,inset -1px -1px 1px #ffffff9c,0 1px 2px #131d280e,0 5px 13px -3px #121f3036;
+  -webkit-backdrop-filter: blur(16px) saturate(157%); backdrop-filter: blur(16px) saturate(157%);
+}
+.ql-lookup .ql-close-btn { position: absolute; top: 13px; right: 13px; z-index: 1; width: 37px; height: 37px; display: grid; place-items: center; border-radius: 50%; }
+.ql-lookup[data-card-style=ticket] :is(.ql-pronunciation,.ql-close-btn) { color: white; background: #ffffff26; box-shadow: inset 0 1px 1px #fffa,inset 0 0 1px 1px #ffffff2b,0 3px 10px #0c152944; }
+dialog.ql-lookup > .ql-lookup-body { --pad: clamp(16px,5.5cqw,28px); padding: 0 0 20px; margin: 0; border: 0; scrollbar-width: thin; }
+dialog.ql-lookup .ql-header {
+  display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 14px; position: relative; isolation: isolate;
+  color: var(--title); background: var(--sky); border: 0; min-height: 33.33cqw; padding: 22px var(--pad); overflow: hidden;
+}
+.ql-lookup .ql-headword {
+  font: 600 clamp(23px,calc(98cqw / var(--letters)),48px)/1.08 Georgia,"Times New Roman",serif; letter-spacing: -.035em;
+  max-width: calc(100% - 36px); margin: 0; overflow-wrap: anywhere; text-wrap: balance; color: inherit;
+}
+.ql-lookup .ql-header[data-long=true] .ql-landscape::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg,var(--sky) 16%,transparent 100%); }
+.ql-lookup .ql-pronunciation { flex-wrap: nowrap; max-width: 100%; margin: 0; padding: 4px; gap: 3px; border-radius: 24px; }
+.ql-lookup .ql-speak { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 34px; padding: 1px 9px; gap: 8px; color: inherit; border-radius: 22px; }
+.ql-lookup .ql-speak svg { flex: none; }
+.ql-lookup .ql-phonetic { font: 500 15px/1.25 var(--sans); color: inherit; overflow-wrap: anywhere; }
+.ql-lookup .ql-accent { flex: none; display: flex; gap: 0; padding: 0; position: relative; isolation: isolate; background: #16334b12; }
+.ql-lookup .ql-accent::before {
+  content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 50%; border-radius: inherit; background: #fffffff0;
+  box-shadow: 0 1px 4px #26374e2b,inset 0 1px white; z-index: -1; transition: transform .3s var(--spring,ease);
+}
+.ql-accent[data-accent=UK]::before { transform: translateX(100%); }
+.ql-lookup .ql-accent > button { color: inherit; background: transparent; min-height: 34px; min-width: 39px; padding: 0 8px; font-size: 12px; }
+.ql-lookup .ql-accent > button[aria-pressed=true] { color: var(--tone); background: transparent; }
+.ql-lookup .ql-meaning { margin: 20px var(--pad) 0; }
+.ql-lookup .ql-sense-row { font: 550 17px/1.65 var(--sans); }
+.ql-lookup .ql-sense-text,.ql-lookup .ql-example-en { color: var(--card-text); }
+.ql-lookup .ql-sense-row > .ql-sense-label { text-align: left; color: var(--card-ink); font: italic 600 17px/1.4 Georgia,serif; }
+.ql-lookup .ql-sense-row .ql-sense-label:empty { width: 0; min-width: 0; }
+.ql-lookup .ql-meaning-note,.ql-lookup .ql-technical-senses { margin-top: 14px; color: var(--card-sub); font-size: 14px; }
+.ql-lookup .ql-technical-senses summary { color: var(--card-ink); font-size: 13px; line-height: 2; }
+.ql-lookup .ql-meaning-note .ql-sense-label,.ql-lookup .ql-context-heading { color: var(--card-sub); font: 550 13px/1.5 var(--sans); }
+.ql-lookup .ql-example-en,.ql-lookup .ql-context-source { font: 400 17px/1.55 var(--serif); margin: 3px 0; }
+.ql-lookup .ql-context { margin: 14px var(--pad) 0; padding-top: 11px; border-color: var(--hairline); }
+.ql-lookup .ql-context-heading > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ql-lookup .ql-context-heading small { font-size: 12px; font-weight: 400; }
+.ql-lookup .ql-context-source strong { color: var(--card-ink); background: var(--wash); border-radius: 4px; }
+.ql-lookup .ql-translate-sentence { display: flex; align-items: center; flex: none; gap: 5px; font-size: 13px; color: var(--card-ink); }
+.ql-lookup .ql-morph-strip { background: var(--wash); border: 0; padding: 9px 12px; margin: 14px var(--pad) 0; gap: 5px 11px; }
+.ql-lookup .ql-morph-strip span { padding: 0; background: none; border: 0; font-size: 12px; color: var(--card-sub); }
+.ql-lookup .ql-morph-part b { color: var(--card-ink); font: 650 15px/1.5 var(--serif); }
+.ql-lookup .ql-actions { display: flex; gap: 10px; flex-wrap: nowrap; margin: 0; padding: 14px 5.5cqw 18px; border-color: var(--hairline); }
+.ql-lookup .ql-actions button { display: flex; flex: 1; gap: 7px; align-items: center; justify-content: center; min-height: 46px; padding: 4px; font: 580 14px/1.35 var(--sans); color: var(--card-ink); background: var(--wash); border-radius: 24px; }
+.ql-lookup .ql-actions .ql-save { flex: 1.18; color: white; background: linear-gradient(#ffffff17,transparent),var(--tone); box-shadow: inset 0 1px 1px #ffffff50,0 3px 9px -4px var(--tone); }
+.ql-lookup .ql-actions .ql-remove { background: transparent; box-shadow: inset 0 0 0 1px var(--hairline); color: var(--card-sub); }
+.wc-style-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); }
+.wc-style-card { min-width: 0; padding: 4px; border-radius: 18px; color: var(--text); background: transparent; transition: background-color .22s,transform .22s; }
+.wc-style-card.on { background: var(--accent-bg); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.wc-thumb { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; aspect-ratio: 2.15; border-radius: 14px; box-shadow: inset 0 0 0 1px #422c0c0a; container-type: inline-size; }
+.wc-thumb b { font: 600 14cqw/1.15 Georgia,serif; letter-spacing: -.04em; margin-left: 8%; color: var(--title); }
+.wc-style-name { display: flex; align-items: center; justify-content: center; gap: 6px; font: 550 14px/1.4 var(--sans); padding: 8px 0 4px; }
+.wc-active-dot { display: grid; place-items: center; background: var(--desk-fill,var(--accent)); color: white; width: 17px; height: 17px; border-radius: 50%; }
+@container (max-width: 408px) {
+  dialog.ql-lookup .ql-header { gap: 10px; min-height: 136px; padding-block: 16px; }
+  .ql-lookup .ql-headword { font-size: clamp(21px,calc(116cqw / var(--letters)),39px); }
+  .ql-lookup .ql-phonetic { font-size: 13px; }
+  .ql-lookup .ql-speak { padding: 0 6px; gap: 5px; }
+  .ql-lookup .ql-actions { gap: 7px; }
+  .ql-lookup .ql-actions button { font-size: 13px; gap: 4px; }
+}
+@media (max-width: 719px) {
+  dialog.ql-sheet.ql-lookup { width: 100%; border-radius: 27px 27px 0 0; }
+  .ql-lookup .ql-actions { padding-bottom: max(14px,env(safe-area-inset-bottom)); }
+}
+@media (max-height: 480px) {
+  dialog.ql-lookup .ql-header { min-height: 104px; padding-block: 11px; gap: 6px; }
+  .ql-lookup .ql-headword { font-size: clamp(20px,calc(98cqw / var(--letters)),31px); }
+  .ql-lookup .ql-meaning { margin-top: 12px; }
+  .ql-lookup .ql-actions { padding-block: 8px max(8px,env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes word-arrive { from { opacity: 0; transform: translateY(14px) scale(.955); } }
+  @keyframes scene-settle { from { transform: scale(1.08); } }
+  dialog.ql-lookup[open] { animation: word-arrive .32s var(--spring,ease); }
+  .ql-lookup[open] .ql-landscape { animation: scene-settle .56s var(--settle,ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ql-lookup button,.ql-lookup .ql-accent::before,.wc-style-card { transition: none; }
+}

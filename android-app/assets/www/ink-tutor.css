@@ -1,0 +1,1880 @@
+/* ==================================================================
+   英味达 · 纸墨书房 / 换皮层
+   ink-tutor.css — 「AI 伙伴」对话页（.tutor-*）与「成长计划」（.gplan-* / .coach-*）
+   载入顺序：ink-base.css → ink-vocab.css → ink-tutor.css（本层最后）
+   令牌由 ink-base.css 提供；本文件不定义任何 --token，不改布局骨架，
+   不改结构、不改逻辑、不动 display / grid-template-* / flex-direction /
+   width / height / position。只改颜色、背景、边框、圆角、阴影、字体、
+   字号字重行高字距、±4px padding、过渡与状态。
+   结构性选择器一律带模块根（.tutor-studio / .coach-plan）提升一级，
+   以便在数据属性覆盖层（[data-ywd-preview] …）之后生效。
+   本文件未使用 !important：组件内联样式只有 clip 进度条与 --task-progress
+   自定义属性，与换皮目标不冲突。
+   ================================================================== */
+
+/* ==================================================================
+   A. 会话壳层与欢迎区（AI 伙伴）
+   ================================================================== */
+
+.tutor-studio {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.tutor-studio .tutor-thread {
+  gap: 18px;
+  padding-block: 4px;
+}
+
+.tutor-studio .tutor-welcome {
+  gap: 14px;
+  padding-block-end: 22px;
+}
+
+.tutor-studio .tutor-welcome-emblem {
+  background: linear-gradient(180deg, var(--brass-wash), var(--tan-wash));
+  color: var(--tan-deep);
+  border: 1px solid rgba(139, 94, 63, .28);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+}
+
+.tutor-studio .tutor-welcome-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+
+.tutor-studio .tutor-welcome-sub {
+  font-size: var(--fs-caption);
+  line-height: 1.8;
+  color: var(--ink-3);
+  letter-spacing: .002em;
+}
+
+/* 技能卡：一张张小纸条 */
+.tutor-studio .tutor-welcome-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+  transition: border-color var(--d-1) var(--ease-out),
+    background-color var(--d-1) var(--ease-out),
+    box-shadow var(--d-2) var(--ease-out),
+    transform var(--d-2) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .tutor-studio .tutor-welcome-card:hover:not(:disabled) {
+    border-color: rgba(139, 94, 63, .38);
+    box-shadow: var(--e-2);
+    transform: translateY(-2px);
+  }
+}
+
+.tutor-studio .tutor-welcome-card:active:not(:disabled) {
+  box-shadow: var(--e-1);
+}
+
+.tutor-studio .tutor-welcome-card.is-primary {
+  background: linear-gradient(180deg, var(--brass-wash), var(--tan-wash));
+  border-color: rgba(139, 94, 63, .35);
+}
+
+.tutor-studio .tutor-welcome-card.is-primary .tutor-card-icon {
+  background: var(--sheet);
+  color: var(--tan-deep);
+  border-color: var(--line-strong);
+}
+
+.tutor-studio .tutor-card-icon {
+  background: var(--paper-deep);
+  color: var(--tan-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+}
+
+.tutor-studio .tutor-card-body strong {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tutor-studio .tutor-card-body span {
+  font-size: var(--fs-caption);
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+/* 技能类别小字：小号大写字距 */
+.tutor-studio .tutor-skill-cat {
+  font-family: var(--sans);
+  font-size: var(--fs-micro);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--ink-3);
+}
+
+/* ==================================================================
+   B. 用户气泡 = 便签纸
+   ================================================================== */
+
+.tutor-studio .tutor-turn-user {
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.tutor-studio .tutor-user-note {
+  background: linear-gradient(180deg, var(--brass-wash), var(--tan-wash));
+  border: 1px solid rgba(139, 94, 63, .3);
+  border-radius: var(--r-l) var(--r-s) 5px var(--r-s);
+  color: var(--ink);
+  padding: 11px 15px;
+  box-shadow: var(--e-1);
+  font-size: var(--fs-body);
+  line-height: 1.68;
+}
+
+.tutor-studio .tutor-user-note .coach-user-text {
+  color: var(--ink);
+  letter-spacing: .002em;
+}
+
+.tutor-studio .tutor-icon-action {
+  color: var(--ink-3);
+  border-radius: var(--r-s);
+  transition: opacity var(--d-1) var(--ease-out),
+    background-color var(--d-1) var(--ease-out),
+    color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-icon-action:hover:not(:disabled) {
+  background: var(--paper-deep);
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-icon-action.is-ok {
+  color: var(--moss);
+  background: var(--moss-wash);
+}
+
+.tutor-studio .tutor-icon-action-tip {
+  font-size: var(--fs-micro);
+  letter-spacing: .04em;
+  color: var(--moss);
+}
+
+/* ==================================================================
+   C. AI 回答 = 一张纸页
+   ================================================================== */
+
+.tutor-studio .tutor-turn-ai {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+  padding: 16px 18px;
+  gap: 11px;
+}
+
+/* 署名行：细衬线 + 发丝虚线，不用色块 */
+.tutor-studio .tutor-sheet-head {
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 9px;
+  gap: 8px;
+}
+
+.tutor-studio .tutor-sheet-byline {
+  gap: 7px;
+  font-size: var(--fs-caption);
+}
+
+.tutor-studio .tutor-sheet-byline > strong {
+  font-family: var(--serif);
+  font-size: calc(var(--fs-caption) + 1px);
+  font-weight: 700;
+  letter-spacing: .05em;
+  color: var(--ink-2);
+}
+
+.tutor-studio .tutor-engine-tag,
+.tutor-studio .tutor-skill-pill {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: .06em;
+  padding: 1px 8px;
+}
+
+.tutor-studio .tutor-engine-tag.is-pro {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .26);
+  color: var(--tan-deep);
+  font-weight: 700;
+}
+
+.tutor-studio .tutor-sheet-body {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink);
+  gap: 13px;
+}
+
+/* ==================================================================
+   D. 正文排版（Markdown 纸面）
+   ================================================================== */
+
+.tutor-studio .tutor-stream-prose {
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  color: var(--ink);
+  letter-spacing: .002em;
+  text-wrap: pretty;
+}
+
+.tutor-studio .tutor-stream-prose :is(b, strong) {
+  color: var(--tan-deep);
+  font-weight: 700;
+}
+
+.tutor-studio .tutor-stream-prose :is(em, i) {
+  color: var(--ink-2);
+}
+
+.tutor-studio .tutor-stream-prose :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--serif);
+  color: var(--ink);
+  letter-spacing: .01em;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.tutor-studio .tutor-stream-prose h2 {
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tutor-studio .tutor-stream-prose :is(ul, ol) > li::marker {
+  color: var(--brass);
+}
+
+.tutor-studio .tutor-stream-prose blockquote {
+  border-inline-start: 3px solid var(--brass);
+  border-radius: 0 var(--r-s) var(--r-s) 0;
+  background: var(--paper);
+  color: var(--ink-2);
+  padding: 0.45em 0.85em;
+  font-size: calc(var(--fs-body) - 0.5px);
+  line-height: 1.72;
+}
+
+.tutor-studio .tutor-stream-prose blockquote :is(b, strong) {
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-stream-prose :is(code, kbd) {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--tan-deep);
+  font-family: var(--mono, ui-monospace, Menlo, monospace);
+  font-size: 0.9em;
+  padding: 0.1em 0.32em;
+}
+
+.tutor-studio .tutor-stream-prose pre {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+}
+
+.tutor-studio .tutor-stream-prose pre code {
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+
+.tutor-studio .tutor-stream-prose a {
+  color: var(--tan-deep);
+  text-decoration-color: rgba(169, 127, 79, .55);
+  text-underline-offset: 0.18em;
+}
+
+.tutor-studio .tutor-stream-prose hr {
+  border: 0;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.tutor-studio .tutor-stream-prose table {
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  font-size: calc(var(--fs-body) - 0.8px);
+}
+
+.tutor-studio .tutor-stream-prose :is(th, td) {
+  border-bottom: 1px solid var(--line);
+}
+
+.tutor-studio .tutor-stream-prose th {
+  background: var(--paper-deep);
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.tutor-studio .tutor-stream-prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* 流式光标：铜色呼吸 */
+.tutor-studio .tutor-stream-caret {
+  background: var(--brass);
+  border-radius: 1px;
+  animation: ink-tutor-caret 900ms steps(1, end) infinite;
+}
+
+@keyframes ink-tutor-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: .18; }
+}
+
+.tutor-studio .tutor-stream-pending {
+  color: var(--ink-3);
+  font-size: var(--fs-caption);
+  letter-spacing: .02em;
+}
+
+/* 诊断条：便笺插页 */
+.tutor-studio .tutor-diag-box {
+  background: var(--paper);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font-size: var(--fs-caption);
+  line-height: 1.65;
+  padding: 10px 13px;
+}
+
+.tutor-studio .tutor-diag-box strong {
+  font-family: var(--serif);
+  color: var(--tan-deep);
+  letter-spacing: .02em;
+}
+
+.tutor-studio .tutor-diag-tag {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+/* ==================================================================
+   E. 工具步骤（进程胶囊）
+   ================================================================== */
+
+.tutor-studio .tutor-tool-pill {
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: .02em;
+  padding: 3px 10px;
+  transition: background-color var(--d-1) var(--ease-out),
+    border-color var(--d-1) var(--ease-out),
+    color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-tool-pill.is-running {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .32);
+  color: var(--moss);
+}
+
+.tutor-studio .tutor-tool-pill.is-running svg {
+  animation: ink-tutor-pulse 1.4s var(--ease-out) infinite;
+}
+
+@keyframes ink-tutor-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+.tutor-studio .tutor-tool-pill.is-done {
+  background: var(--paper-deep);
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+
+.tutor-studio .tutor-tool-pill.is-error {
+  background: var(--vermilion-wash);
+  border-color: rgba(162, 62, 53, .3);
+  color: var(--vermilion);
+}
+
+.tutor-studio .tutor-tool-pill.is-retryable {
+  border-color: rgba(162, 62, 53, .45);
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+.tutor-studio .tutor-tool-pill.is-retryable:hover:not(:disabled) {
+  border-color: var(--vermilion);
+  background: rgba(162, 62, 53, .14);
+}
+
+/* ==================================================================
+   F. 证据卡族：引用 / 切片 / 播音 / 计划同步
+   ================================================================== */
+
+.tutor-studio .tutor-citations-list {
+  gap: 9px;
+}
+
+.tutor-studio .tutor-cite-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  box-shadow: var(--e-1);
+  padding: 12px 14px;
+}
+
+.tutor-studio .tutor-cite-card .tutor-cite-title {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+
+/* 段落小方章 */
+.tutor-studio .tutor-para-pill {
+  background: var(--tan-wash);
+  border: 1px solid rgba(139, 94, 63, .3);
+  border-radius: 4px;
+  color: var(--tan-deep);
+  font-family: var(--mono, ui-monospace, Menlo, monospace);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  padding: 1px 6px;
+}
+
+.tutor-studio .tutor-cite-quote {
+  font-family: var(--serif);
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--ink-2);
+  border-inline-start: 2px solid rgba(169, 127, 79, .5);
+  padding-inline-start: 9px;
+  margin-top: 7px;
+}
+
+.tutor-studio .tutor-cite-note {
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  line-height: 1.6;
+  letter-spacing: .01em;
+  margin-top: 5px;
+}
+
+/* 主按钮：檀棕实心；次按钮：描边 */
+.tutor-studio .tutor-cite-jump {
+  background: linear-gradient(180deg, var(--tan), var(--tan-deep));
+  border: 1px solid rgba(139, 94, 63, .5);
+  border-radius: var(--r-m);
+  color: #F8ECDC;
+  font-weight: 700;
+  letter-spacing: .02em;
+  box-shadow: var(--e-1);
+  transition: filter var(--d-1) var(--ease-out), box-shadow var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-cite-jump:hover {
+  filter: brightness(1.06);
+  box-shadow: var(--e-2);
+}
+
+:root[data-theme="dark"] .tutor-studio .tutor-cite-jump {
+  color: var(--paper);
+}
+
+.tutor-studio .tutor-turn-ai .btn-soft {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font-weight: 600;
+  box-shadow: var(--e-1);
+}
+
+.tutor-studio .tutor-turn-ai .btn-soft:hover {
+  border-color: var(--tan);
+  color: var(--tan-deep);
+}
+
+/* 原声切片 */
+.tutor-studio .tutor-clip-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  box-shadow: var(--e-1);
+  padding: 11px 13px;
+  gap: 8px;
+}
+
+.tutor-studio .tutor-clip-box .tutor-cite-quote {
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+
+/* 播音卡 */
+.tutor-studio .tutor-audio-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  box-shadow: var(--e-1);
+  padding: 11px 14px;
+}
+
+.tutor-studio .tutor-audio-play {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  color: var(--tan-deep);
+  box-shadow: var(--e-1);
+  transition: background-color var(--d-1) var(--ease-out),
+    border-color var(--d-1) var(--ease-out),
+    color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-audio-play:hover:not(:disabled) {
+  border-color: var(--tan);
+  background: var(--tan-wash);
+}
+
+.tutor-studio .tutor-audio-play.is-playing {
+  background: var(--tan-deep);
+  border-color: var(--tan-deep);
+  color: var(--paper);
+}
+
+.tutor-studio .tutor-audio-title strong {
+  font-family: var(--serif);
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+
+.tutor-studio .tutor-audio-badge {
+  background: var(--brass-wash);
+  border: 1px solid rgba(169, 127, 79, .32);
+  border-radius: var(--r-full);
+  color: var(--brass-deep);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+.tutor-studio .tutor-audio-text {
+  color: var(--ink-3);
+  font-size: var(--fs-caption);
+  line-height: 1.55;
+}
+
+/* 计划同步回执 */
+.tutor-studio .tutor-plan-sync-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  box-shadow: var(--e-1);
+  padding: 11px 13px;
+  color: var(--ink-2);
+  font-size: var(--fs-caption);
+}
+
+.tutor-studio .tutor-plan-sync-head {
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 7px;
+  gap: 8px;
+}
+
+.tutor-studio .tutor-plan-sync-head strong {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tan-deep);
+  letter-spacing: .01em;
+}
+
+.tutor-studio .tutor-plan-sync-card ul {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+  line-height: 1.7;
+}
+
+.tutor-studio .tutor-plan-sync-card :is(ul, ol) > li::marker {
+  color: var(--brass);
+}
+
+.tutor-studio .tutor-plan-sync-card li {
+  color: var(--ink-2);
+}
+
+/* ==================================================================
+   G. 图解卡
+   ================================================================== */
+
+.tutor-studio .tutor-visual-figure {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-2);
+  padding: 6px;
+  gap: 7px;
+}
+
+.tutor-studio .tutor-visual-zoom-btn {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  transition: border-color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-visual-zoom-btn:hover {
+  border-color: rgba(139, 94, 63, .4);
+}
+
+.tutor-studio .tutor-visual-zoom-tag {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  box-shadow: var(--e-1);
+}
+
+.tutor-studio .tutor-visual-zoom-btn:hover .tutor-visual-zoom-tag {
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-visual-bar {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  padding: 6px 9px;
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  letter-spacing: .03em;
+}
+
+.tutor-studio .tutor-inline-save {
+  color: var(--ink-2);
+  border-radius: var(--r-s);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  transition: background-color var(--d-1) var(--ease-out), color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-inline-save:hover {
+  background: rgba(139, 94, 63, .12);
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-inline-save.is-ok {
+  color: var(--moss);
+}
+
+/* ==================================================================
+   H. 靶向微练：纸卡 + 键帽
+   ================================================================== */
+
+.tutor-studio .tutor-drill-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+  padding: 14px 16px;
+  gap: 11px;
+}
+
+.tutor-studio .tutor-drill-badge {
+  font-family: var(--serif);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-ghost-btn {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-weight: 600;
+  box-shadow: var(--e-1);
+  transition: border-color var(--d-1) var(--ease-out),
+    background-color var(--d-1) var(--ease-out),
+    color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-ghost-btn:hover:not(:disabled) {
+  border-color: var(--tan);
+  background: var(--tan-wash);
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-ghost-btn.is-playing {
+  border-color: rgba(63, 114, 81, .35);
+  background: var(--moss-wash);
+  color: var(--moss);
+}
+
+.tutor-studio .tutor-drill-prompt {
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  line-height: 1.65;
+  letter-spacing: .02em;
+}
+
+.tutor-studio .tutor-drill-excerpt {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid rgba(169, 127, 79, .55);
+  border-radius: 0 var(--r-s) var(--r-s) 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.72;
+}
+
+.tutor-studio .tutor-drill-q {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--ink);
+  letter-spacing: .002em;
+}
+
+.tutor-studio .tutor-drill-opts {
+  gap: 8px;
+}
+
+/* 键帽 */
+.tutor-studio .tutor-drill-opt {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  box-shadow: 0 2px 0 var(--line-strong);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding: 9px 12px;
+  transition: background-color var(--d-1) var(--ease-out),
+    border-color var(--d-1) var(--ease-out),
+    color var(--d-1) var(--ease-out),
+    box-shadow var(--d-1) var(--ease-out),
+    transform var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-drill-opt:hover:not(:disabled) {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .4);
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-drill-opt:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--line-strong);
+}
+
+.tutor-studio .tutor-drill-opt.is-correct {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .45);
+  box-shadow: 0 2px 0 rgba(63, 114, 81, .45);
+  color: var(--moss);
+  font-weight: 700;
+}
+
+.tutor-studio .tutor-drill-opt.is-wrong {
+  background: var(--vermilion-wash);
+  border-color: rgba(162, 62, 53, .38);
+  box-shadow: 0 2px 0 rgba(162, 62, 53, .3);
+  color: var(--vermilion);
+}
+
+.tutor-studio .tutor-drill-opt:disabled {
+  opacity: .92;
+}
+
+.tutor-studio .tutor-drill-opt:disabled:not(.is-correct):not(.is-wrong) {
+  opacity: .5;
+}
+
+.tutor-studio .tutor-drill-opt-key {
+  color: var(--ink-3);
+  font-family: var(--mono, ui-monospace, Menlo, monospace);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.tutor-studio .tutor-drill-opt.is-correct .tutor-drill-opt-key {
+  color: var(--moss);
+}
+
+.tutor-studio .tutor-drill-opt.is-wrong .tutor-drill-opt-key {
+  color: var(--vermilion);
+}
+
+.tutor-studio .tutor-drill-mark {
+  color: var(--moss);
+}
+
+.tutor-studio .tutor-drill-hint {
+  background: var(--brass-wash);
+  border: 1px solid rgba(169, 127, 79, .35);
+  border-radius: var(--r-s);
+  color: var(--ink-2);
+  font-size: var(--fs-caption);
+  line-height: 1.65;
+}
+
+.tutor-studio .tutor-drill-hint strong {
+  color: var(--brass-deep);
+  font-family: var(--serif);
+}
+
+.tutor-studio .tutor-drill-explain {
+  border-radius: var(--r-s);
+  border: 1px solid var(--line);
+  font-size: var(--fs-caption);
+  line-height: 1.68;
+}
+
+.tutor-studio .tutor-drill-explain.is-ok {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .3);
+  color: var(--moss);
+}
+
+.tutor-studio .tutor-drill-explain.is-review {
+  background: var(--paper-deep);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+.tutor-studio .tutor-drill-explain strong {
+  font-family: var(--serif);
+  letter-spacing: .01em;
+}
+
+/* 页脚操作条 */
+.tutor-studio .tutor-sheet-footer {
+  border-top: 1px dashed var(--line);
+  padding-top: 6px;
+  gap: 4px;
+}
+
+/* ==================================================================
+   I. 输入区（书写台）
+   ================================================================== */
+
+/* 书写条：纸页下沿的一行字，一枚铜印 —— 不做“大盒子” */
+.tutor-studio .tutor-composer {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow:
+    0 1px 2px rgba(58, 44, 26, .05),
+    0 12px 24px -14px rgba(58, 44, 26, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .7);
+  transition: border-color var(--d-1) var(--ease-out), box-shadow var(--d-2) var(--ease-out);
+}
+
+.tutor-studio .tutor-composer:focus-within {
+  border-color: rgba(169, 127, 79, .55);
+  box-shadow:
+    0 1px 2px rgba(58, 44, 26, .06),
+    0 14px 28px -14px rgba(58, 44, 26, .26),
+    0 0 0 3px rgba(169, 127, 79, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .78);
+}
+
+.tutor-studio .tutor-composer-inp {
+  background: transparent;
+  border: 0;
+  /* 低端 WebView 仍会画出原生缩放手柄：这里彻底关掉 */
+  resize: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: .002em;
+  caret-color: var(--tan);
+}
+
+.tutor-studio .tutor-composer-inp::placeholder {
+  color: var(--ink-3);
+  font-size: 14px;
+  letter-spacing: .01em;
+}
+
+.tutor-studio .tutor-composer-inp:focus,
+.tutor-studio .tutor-composer-inp:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* 会话条：对话的名字写在页眉，而不是压在输入框里 */
+.tutor-studio .tutor-composer .tutor-model-trigger {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  padding: 0 10px;
+  min-block-size: 34px;
+}
+
+.tutor-studio .tutor-composer .tutor-model-trigger:hover:not(:disabled) {
+  background: var(--brass-wash);
+  border-color: transparent;
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-composer .tutor-model-trigger.is-pro {
+  background: transparent;
+  border-color: transparent;
+  color: var(--tan-deep);
+}
+
+/* 打字时才浮出的技能 */
+.tutor-studio .tutor-skill-hints-label { color: var(--ink-3); }
+.tutor-studio .tutor-skill-hint {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+.tutor-studio .tutor-skill-hint:hover {
+  border-color: var(--brass);
+  color: var(--tan-deep);
+  background: var(--brass-wash);
+}
+.tutor-studio .tutor-skill-hint.is-on {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .45);
+  color: var(--brass-deep);
+}
+
+/* 发送：一枚铜印，压住整张纸 */
+.tutor-studio .tutor-send-btn {
+  background: linear-gradient(180deg, var(--brass), var(--tan-deep));
+  border: 1px solid rgba(110, 74, 56, .55);
+  border-radius: 999px;
+  color: #FBF3E6;
+  box-shadow:
+    0 1px 2px rgba(58, 44, 26, .18),
+    0 5px 12px rgba(110, 74, 56, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .28);
+  transition: filter var(--d-1) var(--ease-out),
+    box-shadow var(--d-1) var(--ease-out),
+    transform var(--d-1) var(--ease-spring),
+    opacity var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-send-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    0 2px 6px rgba(58, 44, 26, .18),
+    0 9px 18px rgba(110, 74, 56, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+
+.tutor-studio .tutor-send-btn:active:not(:disabled) {
+  filter: brightness(.98);
+  transform: translateY(1px);
+}
+
+.tutor-studio .tutor-send-btn:disabled {
+  opacity: .34;
+  filter: grayscale(.2);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .tutor-studio .tutor-send-btn {
+  color: #1C1814;
+  background: linear-gradient(180deg, var(--brass), var(--tan));
+  border-color: rgba(213, 174, 145, .4);
+}
+
+:root[data-theme="dark"] .tutor-studio .tutor-composer {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, .3),
+    0 12px 24px -14px rgba(0, 0, 0, .5),
+    inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+/* 触发器（模型 / 会话 / 技能） */
+.tutor-studio .tutor-model-trigger,
+.tutor-studio .tutor-session-trigger {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-weight: 600;
+  box-shadow: var(--e-1);
+  transition: border-color var(--d-1) var(--ease-out),
+    background-color var(--d-1) var(--ease-out),
+    color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-model-trigger:hover:not(:disabled),
+.tutor-studio .tutor-session-trigger:hover {
+  border-color: var(--tan);
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-model-trigger.is-pro {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .4);
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-session-trigger.is-pinned {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .45);
+  color: var(--brass-deep);
+}
+
+.tutor-studio .tutor-new-session-btn {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-3);
+  box-shadow: var(--e-1);
+  transition: border-color var(--d-1) var(--ease-out),
+    background-color var(--d-1) var(--ease-out),
+    color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-new-session-btn:hover {
+  border-color: var(--tan);
+  background: var(--tan-wash);
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-local-pill {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+/* 上弹菜单纸片 */
+.tutor-studio .tutor-model-menu {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-3);
+  padding: 8px;
+}
+
+.tutor-studio .tutor-model-item {
+  border-radius: var(--r-m);
+  border: 1px solid transparent;
+  color: var(--ink-2);
+  transition: background-color var(--d-1) var(--ease-out),
+    border-color var(--d-1) var(--ease-out),
+    color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-model-item:hover:not(:disabled) {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.tutor-studio .tutor-model-item.is-active {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .3);
+  color: var(--ink);
+}
+
+.tutor-studio .tutor-model-item-title strong {
+  font-family: var(--serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+
+.tutor-studio .tutor-model-item.is-active .tutor-model-item-title strong {
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-model-item-desc {
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  line-height: 1.55;
+  letter-spacing: .01em;
+}
+
+.tutor-studio .tutor-model-cost {
+  color: var(--brass-deep);
+  font-family: var(--mono, ui-monospace, Menlo, monospace);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+.tutor-studio .tutor-model-cost.is-pro {
+  color: var(--tan-deep);
+  font-weight: 700;
+}
+
+.tutor-studio .tutor-model-mark {
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-model-item.is-locked {
+  opacity: .62;
+}
+
+.tutor-studio .tutor-model-item.is-locked .tutor-model-item-title strong,
+.tutor-studio .tutor-model-item.is-locked .tutor-model-item-desc,
+.tutor-studio .tutor-model-item.is-locked .tutor-model-cost {
+  color: var(--ink-3);
+}
+
+.tutor-studio .tutor-model-lock-pill {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.tutor-studio .tutor-model-lock-banner {
+  background: var(--brass-wash);
+  border: 1px solid rgba(169, 127, 79, .35);
+  border-radius: var(--r-m);
+  color: var(--brass-deep);
+  font-size: var(--fs-micro);
+  line-height: 1.62;
+}
+
+.tutor-studio .tutor-unlock-mini {
+  border-radius: var(--r-m);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.tutor-studio .tutor-menu-sep {
+  border: 0;
+  border-top: 1px dashed var(--line);
+  margin: 5px 4px;
+}
+
+.tutor-studio .tutor-model-foot {
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+.tutor-studio .tutor-reset-link {
+  color: var(--tan-deep);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: .04em;
+  border-radius: var(--r-s);
+  transition: background-color var(--d-1) var(--ease-out), color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-reset-link:hover {
+  background: var(--tan-wash);
+}
+
+/* 会话菜单 */
+.tutor-studio .tutor-session-new-item {
+  background: var(--tan-wash);
+  border: 1px dashed rgba(139, 94, 63, .45);
+  border-radius: var(--r-m);
+  color: var(--tan-deep);
+  font-weight: 700;
+  letter-spacing: .02em;
+  transition: border-color var(--d-1) var(--ease-out), background-color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-session-new-item:hover {
+  border-style: solid;
+  border-color: var(--tan);
+  background: var(--brass-wash);
+}
+
+.tutor-studio .tutor-session-row {
+  border-radius: var(--r-m);
+  border: 1px solid transparent;
+  transition: background-color var(--d-1) var(--ease-out), border-color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-session-row:hover {
+  background: var(--paper-deep);
+}
+
+.tutor-studio .tutor-session-row.is-active {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .3);
+}
+
+.tutor-studio .tutor-session-pick {
+  color: var(--ink-2);
+}
+
+.tutor-studio .tutor-session-row.is-active .tutor-session-pick {
+  color: var(--ink);
+}
+
+.tutor-studio .tutor-session-name {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+
+.tutor-studio .tutor-session-main-pill {
+  background: var(--tan);
+  border: 1px solid rgba(139, 94, 63, .5);
+  border-radius: var(--r-full);
+  color: var(--paper);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.tutor-studio .tutor-session-count {
+  color: var(--ink-3);
+  font-family: var(--mono, ui-monospace, Menlo, monospace);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+.tutor-studio .tutor-session-del {
+  color: var(--ink-3);
+  border-radius: var(--r-s);
+  transition: color var(--d-1) var(--ease-out), background-color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-session-del:hover:not(:disabled) {
+  color: var(--vermilion);
+  background: var(--vermilion-wash);
+}
+
+.tutor-studio .tutor-session-foot {
+  border-top: 1px dashed var(--line);
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  line-height: 1.6;
+  letter-spacing: .01em;
+}
+
+/* ==================================================================
+   J. 图解大图（灯箱）
+   ================================================================== */
+
+.tutor-studio .tutor-lightbox-backdrop {
+  background: rgba(139, 94, 63, .72);
+  backdrop-filter: blur(10px) saturate(.9);
+  -webkit-backdrop-filter: blur(10px) saturate(.9);
+}
+
+.tutor-studio .tutor-lightbox-img {
+  border-radius: var(--r-m);
+  border: 1px solid rgba(169, 127, 79, .35);
+  box-shadow: 0 24px 70px rgba(139, 94, 63, .5);
+}
+
+.tutor-studio .tutor-lightbox-save {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: .04em;
+  box-shadow: var(--e-3);
+  transition: background-color var(--d-1) var(--ease-out),
+    border-color var(--d-1) var(--ease-out),
+    color var(--d-1) var(--ease-out);
+}
+
+.tutor-studio .tutor-lightbox-save:hover {
+  background: var(--paper-deep);
+  border-color: var(--tan);
+  color: var(--tan-deep);
+}
+
+.tutor-studio .tutor-lightbox-save.is-ok {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .45);
+  color: var(--moss);
+}
+
+/* ==================================================================
+   K. 成长计划：纸卡 / 分类章 / 打卡框 / 进度环
+   ================================================================== */
+
+.coach-plan {
+  color: var(--ink);
+}
+
+/* 三张概览卡与任务板统一成同一摞纸 */
+.coach-plan .coach-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+  padding: 14px 16px;
+  color: var(--ink);
+}
+
+.coach-plan .coach-card h3 {
+  font-family: var(--serif);
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+
+.coach-plan .coach-card p,
+.coach-plan .coach-card li {
+  color: var(--ink-2);
+}
+
+.coach-plan .coach-card :is(ul, ol) > li::marker {
+  color: var(--brass);
+}
+
+/* 埋点说明文字：统一成图注 */
+.coach-plan .coach-meta,
+.tutor-studio .coach-meta {
+  font-size: var(--fs-caption);
+  color: var(--ink-3);
+  line-height: 1.65;
+  letter-spacing: .002em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 概览卡 */
+.coach-plan .gplan-trio-card {
+  gap: 7px;
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+  transition: box-shadow var(--d-2) var(--ease-out), border-color var(--d-2) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .coach-plan .gplan-trio-card:hover {
+    box-shadow: var(--e-2);
+    border-color: rgba(139, 94, 63, .28);
+  }
+}
+
+.coach-plan .gplan-card-kicker {
+  font-family: var(--sans);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--brass-deep);
+  text-transform: uppercase;
+}
+
+/* 任务板 */
+.coach-plan .gplan-tasks-card {
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-2);
+  padding: 16px 18px;
+  gap: 10px;
+}
+
+.coach-plan .gplan-sec-head {
+  gap: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.coach-plan .gplan-sec-head h3 {
+  font-family: var(--serif);
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .01em;
+  line-height: 1.4;
+}
+
+/* 进度环：铜色扇面 + 纸内圈 */
+.coach-plan .gplan-progress {
+  background: conic-gradient(var(--brass) var(--task-progress), var(--paper-deep) 0);
+  border: 1px solid rgba(169, 127, 79, .28);
+  border-radius: var(--r-full);
+  box-shadow: inset 0 1px 2px rgba(139, 94, 63, .16);
+}
+
+.coach-plan .gplan-progress span {
+  background: var(--sheet);
+  border-radius: 50%;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  box-shadow: var(--e-1);
+}
+
+/* 新增任务表单 */
+.coach-plan .inp {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink);
+  font-size: var(--fs-caption);
+}
+
+.coach-plan .inp:focus,
+.coach-plan .inp:focus-visible {
+  outline: none;
+  border-color: var(--tan);
+  background: var(--sheet);
+  box-shadow: 0 0 0 3px rgba(169, 127, 79, .16);
+}
+
+.coach-plan .inp::placeholder {
+  color: var(--ink-3);
+}
+
+.coach-plan .gplan-cat-sel {
+  font-weight: 600;
+  color: var(--tan-deep);
+  letter-spacing: .02em;
+}
+
+.coach-plan .gplan-add-inp {
+  font-size: var(--fs-caption);
+}
+
+.coach-plan .gplan-add-form {
+  gap: 8px;
+}
+
+.coach-plan .gplan-add-btn {
+  border-radius: var(--r-m);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+/* 分段器（本模块内若出现 .seg，也跟随纸墨） */
+.coach-plan .seg {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+}
+
+.coach-plan .seg-btn {
+  color: var(--ink-2);
+  border-radius: var(--r-full);
+  font-weight: 600;
+}
+
+.coach-plan .seg-btn.active,
+.coach-plan .seg-btn[aria-pressed="true"] {
+  background: var(--sheet);
+  color: var(--tan-deep);
+  font-weight: 700;
+  box-shadow: var(--e-1);
+}
+
+/* 按钮：主实心 / 次描边 */
+.coach-plan .coach-actions {
+  gap: 8px;
+}
+
+.coach-plan .coach-actions .btn-warm {
+  background: linear-gradient(180deg, var(--tan), var(--tan-deep));
+  border: 1px solid rgba(139, 94, 63, .5);
+  border-radius: var(--r-m);
+  color: #F8ECDC;
+  font-weight: 700;
+  letter-spacing: .02em;
+  box-shadow: var(--e-1);
+}
+
+:root[data-theme="dark"] .coach-plan .coach-actions .btn-warm {
+  color: var(--paper);
+}
+
+.coach-plan .coach-actions .btn-soft {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font-weight: 600;
+  box-shadow: var(--e-1);
+}
+
+.coach-plan .coach-actions .btn-soft:hover {
+  border-color: var(--tan);
+  color: var(--tan-deep);
+}
+
+.coach-plan .coach-actions .btn-ink {
+  border-radius: var(--r-m);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+/* 任务行 */
+.coach-plan .gplan-task-list {
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.coach-plan .gplan-task-row {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: 10px 12px;
+  transition: background-color var(--d-1) var(--ease-out),
+    border-color var(--d-1) var(--ease-out),
+    opacity var(--d-2) var(--ease-out);
+}
+
+.coach-plan .gplan-task-row:hover {
+  border-color: rgba(139, 94, 63, .3);
+  background: var(--sheet);
+}
+
+.coach-plan .gplan-task-row.is-done {
+  opacity: .62;
+  background: var(--paper-deep);
+}
+
+.coach-plan .gplan-task-row.is-done strong {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(139, 94, 63, .55);
+  color: var(--ink-3);
+}
+
+.coach-plan .gplan-task-body {
+  gap: 3px;
+}
+
+.coach-plan .gplan-task-title-line {
+  gap: 7px;
+}
+
+.coach-plan .gplan-task-title-line strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .002em;
+  line-height: 1.55;
+}
+
+/* 打卡方框 */
+.coach-plan .gplan-check-btn {
+  background: var(--sheet);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-s);
+  color: transparent;
+  box-shadow: var(--e-1);
+  transition: background-color var(--d-1) var(--ease-out),
+    border-color var(--d-1) var(--ease-out),
+    color var(--d-1) var(--ease-out),
+    transform var(--d-1) var(--ease-spring);
+}
+
+.coach-plan .gplan-check-btn:hover {
+  border-color: var(--moss);
+}
+
+.coach-plan .gplan-check-btn:active {
+  transform: scale(.94);
+}
+
+.coach-plan .gplan-check-btn.checked {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--paper);
+  box-shadow: 0 2px 0 rgba(63, 114, 81, .35);
+}
+
+/* 五类小章 */
+.coach-plan .gplan-cat-pill {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 1px 8px;
+}
+
+.coach-plan .gplan-cat-pill.is-read {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .28);
+  color: var(--moss);
+}
+
+.coach-plan .gplan-cat-pill.is-exam {
+  background: var(--vermilion-wash);
+  border-color: rgba(162, 62, 53, .26);
+  color: var(--vermilion);
+}
+
+.coach-plan .gplan-cat-pill.is-vocab {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .3);
+  color: var(--brass-deep);
+}
+
+.coach-plan .gplan-cat-pill.is-cog {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .26);
+  color: var(--tan-deep);
+}
+
+.coach-plan .gplan-cat-pill.is-mind {
+  background: rgba(126, 90, 162, .16);
+  border-color: rgba(139, 94, 63, .16);
+  color: var(--ink-2);
+}
+
+.coach-plan .gplan-dur {
+  color: var(--ink-3);
+  font-family: var(--mono, ui-monospace, Menlo, monospace);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+.coach-plan .gplan-ai-tag {
+  background: var(--brass-wash);
+  border: 1px solid rgba(169, 127, 79, .32);
+  border-radius: var(--r-full);
+  color: var(--brass-deep);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.coach-plan .gplan-del-btn {
+  color: var(--ink-3);
+  border-radius: 50%;
+  transition: color var(--d-1) var(--ease-out), background-color var(--d-1) var(--ease-out);
+}
+
+.coach-plan .gplan-del-btn:hover {
+  color: var(--vermilion);
+  background: var(--vermilion-wash);
+}
+
+.coach-plan .gplan-empty-note {
+  background: var(--paper);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink-3);
+  font-size: var(--fs-caption);
+  line-height: 1.7;
+  padding: 13px;
+}
+
+/* 真题推荐区 */
+.coach-plan .gplan-exam-section {
+  gap: 11px;
+}
+
+.coach-plan .gplan-exam-section > .coach-meta {
+  font-size: var(--fs-micro);
+  letter-spacing: .06em;
+  color: var(--ink-3);
+}
+
+.coach-plan .gplan-exam-section .coach-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid rgba(169, 127, 79, .55);
+  border-radius: var(--r-m) var(--r-l) var(--r-l) var(--r-m);
+  box-shadow: var(--e-1);
+  padding: 14px 16px;
+}
+
+.coach-plan .gplan-exam-section .coach-card > .coach-meta:first-child {
+  font-family: var(--serif);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--brass-deep);
+}
+
+.coach-plan .gplan-exam-section .coach-card h3 {
+  font-size: var(--fs-heading);
+}
+
+/* 技能画像 / 错因卡（同页 .coach-card） */
+.coach-plan > .coach-card {
+  border-radius: var(--r-l);
+}
+
+.coach-plan > .coach-card > h3 {
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.coach-plan > .coach-card strong {
+  font-family: var(--serif);
+  color: var(--tan-deep);
+  letter-spacing: .01em;
+}
+
+/* ==================================================================
+   L. 平板 / 手机微调（只动字号、间距、圆角，不动布局）
+   ================================================================== */
+
+@media (max-width: 599px) {
+  .tutor-studio .tutor-turn-ai {
+    padding: 14px 15px;
+    border-radius: var(--r-l);
+  }
+
+  .tutor-studio .tutor-user-note {
+    padding: 10px 13px;
+    border-radius: var(--r-l) var(--r-s) 5px var(--r-s);
+  }
+
+  .tutor-studio .tutor-stream-prose {
+    line-height: 1.72;
+  }
+
+  .tutor-studio .tutor-drill-card {
+    padding: 13px 14px;
+  }
+
+  .tutor-studio .tutor-composer {
+    border-radius: var(--r-l);
+  }
+
+  .coach-plan .coach-card,
+  .coach-plan .gplan-tasks-card,
+  .coach-plan .gplan-exam-section .coach-card {
+    padding: 13px 14px;
+    border-radius: var(--r-l);
+  }
+
+  .coach-plan .gplan-task-row {
+    padding: 9px 11px;
+  }
+
+  .tutor-studio .tutor-plan-sync-card {
+    padding: 10px 12px;
+  }
+}
+
+@media (min-width: 900px) {
+  .tutor-studio .tutor-turn-ai {
+    padding: 18px 22px;
+  }
+
+  .tutor-studio .tutor-stream-prose {
+    font-size: calc(var(--fs-body) + 0.5px);
+  }
+
+  .tutor-studio .tutor-sheet-body {
+    line-height: 1.75;
+  }
+
+  .tutor-studio .tutor-user-note {
+    padding: 12px 17px;
+  }
+
+  .tutor-studio .tutor-welcome-card {
+    padding: 16px 17px;
+  }
+
+  .coach-plan .coach-card {
+    padding: 16px 18px;
+  }
+
+  .coach-plan .gplan-tasks-card {
+    padding: 18px 22px;
+  }
+
+  .coach-plan .gplan-task-row {
+    padding: 11px 13px;
+  }
+
+  .coach-plan .gplan-trio-card {
+    border-radius: var(--r-l);
+  }
+}
+
+/* ==================================================================
+   M. 暗色收口：纸片不着白，字色走令牌
+   ================================================================== */
+
+:root[data-theme="dark"] .tutor-studio .tutor-turn-ai,
+:root[data-theme="dark"] .coach-plan .coach-card,
+:root[data-theme="dark"] .coach-plan .gplan-tasks-card {
+  box-shadow: var(--e-1);
+}
+
+:root[data-theme="dark"] .tutor-studio .tutor-welcome-card.is-primary {
+  background: linear-gradient(180deg, var(--brass-wash), var(--tan-wash));
+}
+
+:root[data-theme="dark"] .tutor-studio .tutor-visual-zoom-tag {
+  background: var(--sheet);
+  color: var(--ink-2);
+}
+
+:root[data-theme="dark"] .tutor-studio .tutor-lightbox-img {
+  border-color: rgba(139, 94, 63, .45);
+  box-shadow: 0 24px 70px rgba(139, 94, 63, .55);
+}
+
+:root[data-theme="dark"] .coach-plan .gplan-progress span {
+  background: var(--sheet);
+}
+
+/* 减少动效：跟随系统 */
+@media (prefers-reduced-motion: reduce) {
+  .tutor-studio .tutor-stream-caret,
+  .tutor-studio .tutor-tool-pill.is-running svg {
+    animation: none;
+  }
+}

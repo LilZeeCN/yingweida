@@ -1,0 +1,59 @@
+# macOS
+.DS_Store
+
+# ZCode 工作流草稿
+.zcode/
+
+# 构建产物（可由 build.sh 重新生成）
+android-app/build/
+android-app/dist/
+android-app/assets/www/js/
+web-app/dist/
+
+# 依赖
+android-app/tools/node_modules/
+node_modules/
+
+# 本地密钥与配置（任何签名/加密私钥都不要进仓库）
+server/.env
+server/.env.*
+!server/.env.example
+server/preview-data/
+server/data/
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.pk8
+*.mobileprovision
+local.properties
+
+# OTA 发布产物
+android-app/ota/
+server/public/
+
+# 日志与临时文件
+*.log
+*.tmp
+
+# 调试探针与备份
+android-app/tools/_probe*.cjs
+*.bak
+*.bak-*
+/drafts/
+
+# fast-anything 扫描产物（.fast/ 内含 profile 与日志，可随时重跑）
+.fast/
+perf/.fast/
+
+# 本地任务目录
+.gemini-task/
+
+# 设计稿与营销工程：体积大且不属于产品源码，不随公开仓库分发
+原型/
+designs/
+perf/
+marketing/*
+!marketing/README.md

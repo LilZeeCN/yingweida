@@ -1,0 +1,25 @@
+{
+  "name": "tools",
+  "version": "1.0.0",
+  "description": "英味达 Android 前端构建与回归测试工具",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test *.test.cjs"
+  },
+  "keywords": [],
+  "author": "lilzee",
+  "license": "AGPL-3.0-or-later",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "10.1.0",
+    "remark-breaks": "4.0.0",
+    "remark-cjk-friendly": "2.3.4",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^3.11.174"
+  }
+}

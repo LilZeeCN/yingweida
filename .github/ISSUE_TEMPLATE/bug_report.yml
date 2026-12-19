@@ -1,0 +1,62 @@
+name: 问题反馈
+description: 应用行为不对、崩溃、界面错位、手写体验异常
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。以下信息越完整，问题越容易被复现和修复。带 * 的为必填。
+  - type: input
+    id: version
+    attributes:
+      label: 应用版本 *
+      description: 设置页底部显示的版本号，例如 1.9.9
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备与系统 *
+      description: 例如 华为 MatePad 11.5（ROD2-W09）/ HarmonyOS 4.2
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 安装包来源 *
+      options:
+        - GitHub Release 的开源版 APK
+        - 自己从源码构建
+        - 其他渠道
+    validations:
+      required: true
+  - type: input
+    id: stylus
+    attributes:
+      label: 输入方式
+      description: 手写笔（型号）/ 手指 / 鼠标
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 *
+      description: 你做了什么、看到了什么、你原本期望看到什么。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开应用开始，尽量具体到点了哪个按钮。
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: 截图、录屏，或 adb logcat 里带英味达包名的报错。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已经搜索过已有的 Issues，没有重复。
+          required: true

@@ -1,0 +1,2326 @@
+/* ==================================================================
+   英味达 · 纸墨书房 —— 生词本 / 背单词工作室换皮
+   ink-vocab.css
+
+   载入顺序：vocabulary.css → ink-base.css → ink-vocab.css（本层最后）
+   覆盖范围：.vhub-* · .vfeed-* · .vocab-* · .vlist-* · .vbento-*
+             .vquiz-* · .vmatch-* · .vbook-* · .vart-* · .ql-sheet
+   约束：只改视觉。不动 display / grid-template / 宽高 / position；
+        不重定义任何令牌；颜色全部走 ink-base.css 的纸墨令牌，
+        仅半透明描边使用 rgba(139,94,63 / 169,127,79 / 63,114,81 / 162,62,53)。
+   ================================================================== */
+
+/* ================================================================
+   0. 作用域底座：字体、墨色、通用小件
+   ================================================================ */
+.vocab-review {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.vocab-review .coach-meta {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
+  letter-spacing: .01em;
+}
+
+.vocab-review .vocab-empty {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* 模块内主按钮字面：墨版按钮加一点字距，压住系统字体四舍五入 */
+.vocab-review .btn-ink,
+.vocab-review .btn-soft,
+.vocab-review .btn-warm,
+dialog.ql-sheet .btn-ink,
+dialog.ql-sheet .btn-soft {
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: .02em;
+  border-radius: var(--r-m);
+  transition: background var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out),
+              box-shadow var(--d-1) var(--ease-out),
+              transform var(--d-1) var(--ease-spring);
+}
+
+.vocab-review input[type="checkbox"] {
+  accent-color: var(--tan);
+}
+
+/* ================================================================
+   1. 三栏居中顶栏（.vhub-*）
+   ================================================================ */
+.vocab-review .vhub-topbar {
+  background: linear-gradient(180deg, var(--sheet), var(--paper));
+  border-bottom: 1px solid var(--line);
+  padding: 9px 16px;
+}
+
+.vocab-review .vhub-deck-btn {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  box-shadow: var(--e-1);
+  transition: border-color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out),
+              box-shadow var(--d-1) var(--ease-out),
+              transform var(--d-1) var(--ease-spring);
+}
+.vocab-review .vhub-deck-btn:hover {
+  border-color: var(--tan);
+  background: var(--tan-wash);
+  box-shadow: var(--e-2);
+}
+.vocab-review .vhub-deck-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--e-1);
+}
+.vocab-review .vhub-deck-name {
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+.vocab-review .vhub-deck-count {
+  color: var(--brass-deep);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 分段器 · 纸槽 */
+.vocab-review .vhub-nav {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  box-shadow: inset 0 1px 2px rgba(139, 94, 63, .06);
+}
+.vocab-review .vhub-nav-btn {
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  border-radius: var(--r-full);
+  border: 1px solid transparent;
+  transition: color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out),
+              box-shadow var(--d-1) var(--ease-out);
+}
+.vocab-review .vhub-nav-btn:hover {
+  color: var(--ink-2);
+}
+.vocab-review .vhub-nav .vhub-nav-btn.active {
+  background: var(--sheet);
+  color: var(--tan-deep);
+  font-weight: 700;
+  border-color: rgba(139, 94, 63, .16);
+  box-shadow: var(--e-1);
+}
+
+.vocab-review .vhub-ai-quick-btn {
+  background: var(--brass-wash);
+  color: var(--brass-deep);
+  border: 1px solid rgba(169, 127, 79, .32);
+  border-radius: var(--r-full);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  box-shadow: var(--e-1);
+  transition: background var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out);
+}
+.vocab-review .vhub-ai-quick-btn:hover {
+  background: var(--tan-wash);
+  color: var(--tan-deep);
+  border-color: rgba(139, 94, 63, .34);
+}
+
+.vocab-review .vhub-gear-btn {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-3);
+  box-shadow: var(--e-1);
+  transition: color var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out),
+              transform var(--d-1) var(--ease-spring);
+}
+.vocab-review .vhub-gear-btn:hover {
+  color: var(--tan-deep);
+  border-color: var(--tan);
+  transform: translateY(-1px);
+}
+
+/* ================================================================
+   2. 刷词流（.vfeed-*）—— 一张字帖纸
+   ================================================================ */
+.vocab-review .vfeed-wrap {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(169, 127, 79, .06), transparent 60%),
+    repeating-linear-gradient(0deg,
+      rgba(139, 94, 63, .032) 0px,
+      rgba(139, 94, 63, .032) 1px,
+      transparent 1px,
+      transparent 28px),
+    var(--paper-deep);
+}
+
+.vocab-review .vfeed-progress-badge {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 10px;
+  box-shadow: var(--e-1);
+}
+
+/* 字帖纸本体：内描边用 ::before 悬浮于内容之上，但不吃指针事件 */
+.vocab-review .vfeed-card-inner {
+  background: var(--sheet);
+  border-radius: var(--r-xl);
+  box-shadow: inset 0 0 0 1px var(--line), var(--e-2);
+}
+.vocab-review .vfeed-card-inner::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid rgba(139, 94, 63, .14);
+  border-radius: calc(var(--r-xl) - 10px);
+  pointer-events: none;
+}
+
+.vocab-review .vfeed-card-count {
+  color: var(--ink-3);
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 词条 */
+.vocab-review .vfeed-word-btn {
+  background: transparent;
+  font-family: var(--serif);
+  font-size: clamp(38px, 5.6vw, 58px);
+  font-weight: 700;
+  letter-spacing: -.012em;
+  line-height: 1.08;
+  color: var(--ink);
+  transition: color var(--d-1) var(--ease-out);
+}
+.vocab-review .vfeed-word-btn:hover {
+  color: var(--tan-deep);
+}
+
+.vocab-review .vfeed-phonetic {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--ink-2);
+  letter-spacing: .02em;
+}
+
+.vocab-review .vfeed-speak-pill {
+  background: var(--tan-wash);
+  color: var(--tan-deep);
+  border: 1px solid rgba(139, 94, 63, .18);
+  box-shadow: var(--e-1);
+  transition: background var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out),
+              transform var(--d-1) var(--ease-spring);
+}
+.vocab-review .vfeed-speak-pill:hover {
+  background: var(--tan);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+
+.vocab-review .vfeed-accent-chip {
+  background: var(--paper-deep);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.vocab-review .vfeed-accent-chip:hover {
+  border-color: var(--tan);
+  color: var(--tan-deep);
+}
+
+.vocab-review .vfeed-pos-tag {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--tan-deep);
+  letter-spacing: .02em;
+}
+
+/* 窄屏内联工具胶囊 */
+.vocab-review .vfeed-inline-tool {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  box-shadow: var(--e-1);
+  transition: background var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out);
+}
+.vocab-review .vfeed-inline-tool:hover {
+  border-color: var(--tan);
+  color: var(--tan-deep);
+}
+.vocab-review .vfeed-inline-tool.is-starred {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .38);
+  color: var(--brass-deep);
+}
+.vocab-review .vfeed-inline-tool.is-active {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .38);
+  color: var(--tan-deep);
+}
+
+/* ================================================================
+   3. 释义雾散区 · 知识签 · 词源 · 派生
+   ================================================================ */
+.vocab-review .vfeed-gloss-zone {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+  transition: border-color var(--d-2) var(--ease-out),
+              box-shadow var(--d-2) var(--ease-out),
+              background var(--d-2) var(--ease-out);
+}
+.vocab-review .vfeed-gloss-zone:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--e-2);
+}
+.vocab-review .vfeed-gloss-zone.revealed {
+  background: var(--sheet);
+  border-color: var(--line-strong);
+}
+.vocab-review .vfeed-gloss-content {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.66;
+  color: var(--ink-2);
+}
+.vocab-review .vfeed-plain-meaning {
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: .01em;
+}
+
+/* 释义行（LookupSenseList 共用结构）在刷词卡内跟墨 */
+.vocab-review .vfeed-gloss-content .ql-sense-text {
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.vocab-review .vfeed-gloss-content .ql-sense-row > .ql-sense-label {
+  color: var(--tan-deep);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+/* 遮罩提示胶囊（模糊本身沿用原样式，只换质感） */
+.vocab-review .vfeed-mask-veil > span {
+  background: var(--tan-wash);
+  border: 1px solid rgba(139, 94, 63, .24);
+  border-radius: var(--r-full);
+  color: var(--tan-deep);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 7px 16px;
+  box-shadow: var(--e-1);
+}
+
+/* 知识维度轻签 */
+.vocab-review .vfeed-know-tabs {
+  border-bottom: 1px solid var(--line);
+}
+.vocab-review .vfeed-know-tab {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  transition: color var(--d-1) var(--ease-out);
+}
+.vocab-review .vfeed-know-tab:hover {
+  color: var(--ink-2);
+}
+.vocab-review .vfeed-know-tab.active {
+  color: var(--ink);
+  font-weight: 700;
+}
+.vocab-review .vfeed-know-tab.active::after {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--tan);
+}
+
+.vocab-review .vfeed-know-empty {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+/* 例句 */
+.vocab-review .vfeed-ex-en {
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.64;
+  color: var(--ink-2);
+}
+.vocab-review .vfeed-ex-hit {
+  color: var(--tan-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(169, 127, 79, .5);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.vocab-review .vfeed-ex-tok {
+  transition: background var(--d-1) var(--ease-out);
+}
+.vocab-review .vfeed-ex-tok:hover {
+  background: var(--tan-wash);
+}
+.vocab-review .vfeed-ex-speak {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  color: var(--tan-deep);
+  transition: background var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out);
+}
+.vocab-review .vfeed-ex-speak:hover {
+  background: var(--tan-wash);
+  border-color: var(--tan);
+}
+.vocab-review .vfeed-ex-zh {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.vocab-review .vfeed-ex-src {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .05em;
+}
+
+/* 词根词缀 */
+.vocab-review .vfeed-morph-kicker {
+  color: var(--brass-deep);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.vocab-review .vfeed-morph-origin {
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+}
+.vocab-review .vfeed-morph-chip {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  box-shadow: var(--e-1);
+}
+.vocab-review .vfeed-morph-chip strong {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+.vocab-review .vfeed-morph-chip span {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: .02em;
+}
+.vocab-review .vfeed-morph-chip.is-prefix strong,
+.vocab-review .vfeed-morph-chip.is-suffix strong {
+  color: var(--tan);
+}
+.vocab-review .vfeed-morph-chip.is-root {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .42);
+}
+.vocab-review .vfeed-morph-chip.is-root strong {
+  color: var(--brass-deep);
+}
+.vocab-review .vfeed-morph-plus {
+  color: var(--line-strong);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+}
+.vocab-review .vfeed-morph-story {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+.vocab-review .vfeed-morph-family-lbl {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+}
+.vocab-review .vfeed-morph-fam-chip {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 12px;
+  transition: border-color var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out);
+}
+.vocab-review .vfeed-morph-fam-chip:hover {
+  border-color: var(--tan);
+  color: var(--tan-deep);
+}
+.vocab-review .vfeed-morph-fam-chip i {
+  color: var(--tan);
+  font-weight: 700;
+}
+.vocab-review .vfeed-morph-fam-chip.in-book {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .38);
+  color: var(--moss);
+}
+
+/* 派生 / 形近目录条 */
+.vocab-review .vfeed-rel-row {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  transition: border-color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out);
+}
+.vocab-review .vfeed-rel-row:hover {
+  border-color: var(--line-strong);
+  background: var(--tan-wash);
+}
+.vocab-review .vfeed-rel-main strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 14px;
+  letter-spacing: .01em;
+}
+.vocab-review .vfeed-rel-main span {
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 12px;
+}
+.vocab-review .vfeed-rel-add {
+  min-height: 26px;
+  border-radius: var(--r-full);
+  font-size: 11px;
+  letter-spacing: .02em;
+  box-shadow: none;
+}
+
+/* AI 助记 / 笔记 */
+.vocab-review .vfeed-ai-text {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.72;
+}
+.vocab-review .vfeed-note-area {
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ================================================================
+   4. 右侧动作轨（仅宽屏）
+   ================================================================ */
+.vocab-review .vfeed-rail-btn {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  transition: color var(--d-1) var(--ease-out);
+}
+.vocab-review .vfeed-rail-btn:hover {
+  color: var(--tan-deep);
+}
+.vocab-review .vfeed-rail-ic {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  box-shadow: var(--e-1);
+  transition: border-color var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out),
+              transform var(--d-1) var(--ease-spring);
+}
+.vocab-review .vfeed-rail-btn:hover .vfeed-rail-ic {
+  border-color: var(--tan);
+  color: var(--tan-deep);
+  transform: translateY(-1px);
+}
+.vocab-review .vfeed-rail-btn.is-starred .vfeed-rail-ic {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .5);
+  color: var(--brass-deep);
+}
+.vocab-review .vfeed-rail-btn.is-active .vfeed-rail-ic {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .5);
+  color: var(--tan-deep);
+}
+
+/* ================================================================
+   5. 四档评级键帽 · 撤销 · 标尺进度
+   ================================================================ */
+.vocab-review .vfeed-undo-pill {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  box-shadow: var(--e-1);
+  transition: color var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out);
+}
+.vocab-review .vfeed-undo-pill:hover {
+  color: var(--tan-deep);
+  border-color: var(--tan);
+}
+
+/* 实体键帽：纸面 + 键身厚度 + 按下位移 */
+.vocab-review .vfeed-grade-pill {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  box-shadow: 0 3px 0 var(--line-strong), var(--e-1);
+  transition: transform var(--d-1) var(--ease-spring),
+              box-shadow var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out);
+}
+.vocab-review .vfeed-grade-pill:hover {
+  border-color: var(--tan);
+  background: var(--tan-wash);
+}
+.vocab-review .vfeed-grade-pill:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--line-strong), inset 0 1px 3px rgba(139, 94, 63, .16);
+}
+.vocab-review .vfeed-grade-pill strong {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.vocab-review .vfeed-grade-pill span {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: .04em;
+  opacity: .8;
+  font-variant-numeric: tabular-nums;
+}
+.vocab-review .vfeed-grade-pill.g-again { color: var(--vermilion); }
+.vocab-review .vfeed-grade-pill.g-hard { color: #8a6a2f; }
+.vocab-review .vfeed-grade-pill.g-good { color: var(--moss); }
+.vocab-review .vfeed-grade-pill.g-easy { color: var(--tan-deep); }
+:root[data-theme="dark"] .vocab-review .vfeed-grade-pill.g-hard { color: var(--brass); }
+
+/* 底部 100 格标尺 */
+.vocab-review .vfeed-ruler {
+  background-color: var(--paper-deep);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--line) 0px,
+    var(--line) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+.vocab-review .vfeed-ruler-fill {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--tan) 0px,
+    var(--tan) 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+  transition: width var(--d-2) var(--ease-out);
+}
+
+/* 空态 */
+.vocab-review .vfeed-empty h3 {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.vocab-review .vfeed-empty p {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.78;
+}
+.vocab-review .vfeed-empty-btns > button {
+  border-radius: var(--r-m);
+  font-size: 13px;
+}
+
+/* ================================================================
+   6. 测验（.vquiz-* / .vmatch-* / 选择题 / 拼写）
+   ================================================================ */
+.vocab-review .vquiz-modes-seg {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 2px rgba(139, 94, 63, .06);
+}
+.vocab-review .vquiz-modes-seg .seg-btn {
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.vocab-review .vquiz-modes-seg .seg-btn:hover {
+  color: var(--ink-2);
+}
+.vocab-review .vquiz-modes-seg .seg-btn.active {
+  background: var(--sheet);
+  color: var(--tan-deep);
+  font-weight: 700;
+  box-shadow: var(--e-1);
+}
+
+.vocab-review .vquiz-combo-pill {
+  background: var(--brass-wash);
+  border: 1px solid rgba(169, 127, 79, .32);
+  border-radius: var(--r-full);
+  color: var(--brass-deep);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  box-shadow: var(--e-1);
+}
+
+/* 题卡 = 纸卡 */
+.vocab-review .vocab-flashcard.vquiz-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+  padding: 22px 22px;
+}
+.vocab-review .vocab-flash-word {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(28px, 5.6vw, 39px);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.16;
+}
+.vocab-review .vocab-phonetic {
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: .02em;
+}
+.vocab-review .ql-icon-button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink-3);
+  transition: background var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out);
+}
+.vocab-review .ql-icon-button:hover {
+  background: var(--tan-wash);
+  border-color: var(--tan);
+  color: var(--tan-deep);
+}
+
+/* 语境填空 */
+.vocab-review .vquiz-cloze-badge {
+  color: var(--brass-deep);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.vocab-review .vquiz-cloze-sentence {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.72;
+}
+.vocab-review .vquiz-cloze-sentence::before {
+  background: var(--tan);
+  width: 3px;
+}
+.vocab-review .vquiz-cloze-answer-meaning {
+  background: var(--moss-wash);
+  border: 1px solid rgba(63, 114, 81, .22);
+  border-radius: var(--r-m);
+  color: var(--moss);
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: .01em;
+}
+
+/* 选项 */
+.vocab-review .vocab-choice-btn {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  transition: border-color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out),
+              transform var(--d-1) var(--ease-spring);
+}
+.vocab-review .vocab-choice-btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.vocab-review .opt-k {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.vocab-review .vocab-choice-btn.ok {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .45);
+  color: var(--moss);
+  font-weight: 600;
+}
+.vocab-review .vocab-choice-btn.ok .opt-k {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--paper);
+}
+.vocab-review .vocab-choice-btn.err {
+  background: var(--vermilion-wash);
+  border-color: rgba(162, 62, 53, .42);
+  color: var(--vermilion);
+}
+.vocab-review .vocab-choice-btn.err .opt-k {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--paper);
+}
+/* 答完后保留对错两档的辨识度，其余选项压淡（纯视觉，不动 disabled 逻辑） */
+.vocab-review .vocab-choice-btn:disabled { opacity: .5; }
+.vocab-review .vocab-choice-btn.ok:disabled,
+.vocab-review .vocab-choice-btn.err:disabled { opacity: 1; }
+
+.vocab-review .vocab-quiz-feedback .coach-meta {
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.vocab-review .btn-ink.vocab-continue-btn {
+  border-radius: var(--r-m);
+  font-size: 14px;
+  letter-spacing: .06em;
+}
+
+/* 引文（例句 / 原句） */
+.vocab-review .vocab-detail-quote {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font: 14px/1.66 var(--serif);
+}
+.vocab-review .vocab-detail-quote::before {
+  background: var(--tan);
+  width: 2.5px;
+}
+
+/* 听音辨词 */
+.vocab-review .vquiz-listen-orb {
+  background: var(--brass-wash);
+  border: 1px solid rgba(169, 127, 79, .38);
+  border-radius: var(--r-full);
+  color: var(--brass-deep);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  box-shadow: var(--e-1);
+  transition: background var(--d-1) var(--ease-out),
+              box-shadow var(--d-1) var(--ease-out),
+              transform var(--d-1) var(--ease-spring);
+}
+.vocab-review .vquiz-listen-orb:hover {
+  background: var(--tan-wash);
+  box-shadow: var(--e-2);
+  transform: translateY(-1px);
+}
+.vocab-review .vquiz-listen-orb em {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.vocab-review .vquiz-listen-reveal strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 24px;
+  letter-spacing: -.01em;
+}
+
+.vocab-review .vquiz-hint-pill {
+  background: var(--paper-deep);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--tan-deep);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* 拼写 */
+.vocab-review .vocab-spell-meaning {
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.vocab-review .vocab-spell-input {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: .04em;
+}
+.vocab-review .vocab-spell-verdict {
+  border: 1px solid transparent;
+  border-radius: var(--r-m);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.vocab-review .vocab-spell-verdict.exact {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .28);
+  color: var(--moss);
+}
+.vocab-review .vocab-spell-verdict.close {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .3);
+  color: var(--brass-deep);
+}
+.vocab-review .vocab-spell-verdict.wrong {
+  background: var(--vermilion-wash);
+  border-color: rgba(162, 62, 53, .26);
+  color: var(--vermilion);
+}
+.vocab-review .vocab-spell-correct {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13.5px;
+}
+.vocab-review .vocab-spell-correct strong {
+  color: var(--tan-deep);
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: .02em;
+}
+
+/* 连连看 */
+.vocab-review .vmatch-head strong {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.vocab-review .vmatch-progress-pill {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+}
+.vocab-review .vmatch-tile {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  transition: transform var(--d-1) var(--ease-spring),
+              border-color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out);
+}
+.vocab-review .vmatch-tile.is-word {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.vocab-review .vmatch-tile:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--sheet);
+  transform: translateY(-1px);
+}
+.vocab-review .vmatch-tile.selected {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .5);
+  color: var(--tan-deep);
+  box-shadow: var(--e-1);
+}
+.vocab-review .vmatch-tile:disabled { opacity: 1; }
+.vocab-review .vmatch-tile.solved {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .3);
+  color: var(--moss);
+  opacity: .34;
+}
+.vocab-review .vmatch-tile.err {
+  background: var(--vermilion-wash);
+  border-color: rgba(162, 62, 53, .5);
+  color: var(--vermilion);
+}
+
+.vocab-review .vocab-done-badge {
+  background: var(--moss-wash);
+  border: 1px solid rgba(63, 114, 81, .26);
+  border-radius: var(--r-full);
+  color: var(--moss);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+/* ================================================================
+   7. 词表（.vocab-today-wrap / .vlist-*）
+   ================================================================ */
+.vocab-review .vlist-search-box {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink-3);
+  box-shadow: var(--e-1);
+  transition: border-color var(--d-1) var(--ease-out),
+              box-shadow var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out);
+}
+.vocab-review .vlist-search-box:focus-within {
+  border-color: var(--tan);
+  color: var(--tan-deep);
+  box-shadow: 0 0 0 3px rgba(169, 127, 79, .14);
+}
+.vocab-review .vocab-search-inp {
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: .01em;
+}
+.vocab-review .vocab-search-inp::placeholder {
+  color: var(--ink-3);
+}
+.vocab-review .vocab-select {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: .01em;
+  box-shadow: var(--e-1);
+  transition: border-color var(--d-1) var(--ease-out);
+}
+.vocab-review .vocab-select:hover {
+  border-color: var(--tan);
+}
+.vocab-review .vlist-head-btn {
+  border-radius: var(--r-m);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: .02em;
+}
+
+/* 阶段筛选签 */
+.vocab-review .vocab-filter {
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  transition: color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out),
+              box-shadow var(--d-1) var(--ease-out);
+}
+.vocab-review .vocab-filter:hover {
+  color: var(--tan-deep);
+  background: var(--paper-deep);
+}
+.vocab-review .vocab-filter[aria-pressed="true"] {
+  background: var(--sheet);
+  border-color: var(--line-strong);
+  color: var(--tan-deep);
+  font-weight: 700;
+  box-shadow: var(--e-1);
+}
+
+/* 批量操作条 */
+.vocab-review .vocab-list-action-group > button {
+  border-radius: var(--r-s);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+}
+.vocab-review .vocab-list-action-group > button.is-active {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .4);
+  color: var(--tan-deep);
+}
+.vocab-review .vocab-batch-bar {
+  background: var(--brass-wash);
+  border: 1px solid rgba(169, 127, 79, .28);
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: .01em;
+}
+
+/* 目录条目 */
+.vocab-review .vlist-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: 12px 15px;
+  transition: border-color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out),
+              box-shadow var(--d-1) var(--ease-out),
+              transform var(--d-1) var(--ease-out);
+}
+.vocab-review .vlist-card:hover {
+  border-color: var(--line-strong);
+  transform: translateX(2px);
+  box-shadow: var(--e-1);
+}
+.vocab-review .vlist-card:focus-visible {
+  border-color: var(--tan);
+}
+.vocab-review .vlist-card.checked {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .34);
+}
+.vocab-review .vocab-row-word {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: .005em;
+}
+.vocab-review .vocab-row-phonetic {
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+}
+.vocab-review .vlist-pos-chip {
+  color: var(--tan-deep);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+.vocab-review .vlist-root-note {
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+.vocab-review .vlist-book-pill {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+.vocab-review .vocab-row-meaning {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: .01em;
+}
+.vocab-review .vlist-mini-btn {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  transition: color var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out);
+}
+.vocab-review .vlist-mini-btn:hover {
+  color: var(--tan-deep);
+  border-color: var(--tan);
+  background: var(--tan-wash);
+}
+.vocab-review .vlist-mini-btn.is-star {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .38);
+  color: var(--brass-deep);
+}
+.vocab-review .vocab-due-txt {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.vocab-review .vlist-load-more {
+  border-radius: var(--r-m);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+
+/* 阶段徽标（刷词卡与词表共用） */
+.vocab-review .vocab-stage-pill {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.vocab-review .vocab-stage-pill[data-stage="new"] {
+  background: var(--paper-deep);
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+.vocab-review .vocab-stage-pill[data-stage="learning"],
+.vocab-review .vocab-stage-pill[data-stage="relearning"] {
+  background: var(--vermilion-wash);
+  border-color: rgba(162, 62, 53, .22);
+  color: var(--vermilion);
+}
+.vocab-review .vocab-stage-pill[data-stage="review"] {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .3);
+  color: var(--brass-deep);
+}
+.vocab-review .vocab-stage-pill[data-stage="mastered"] {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .26);
+  color: var(--moss);
+}
+
+/* ================================================================
+   8. Bento 统计（.vbento-*）
+   ================================================================ */
+.vocab-review .vbento-card {
+  background: var(--sheet);
+  background-image: linear-gradient(180deg, rgba(169, 127, 79, .045), transparent 40%);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+  padding: 18px 18px;
+  transition: box-shadow var(--d-2) var(--ease-out),
+              border-color var(--d-2) var(--ease-out);
+}
+@media (hover: hover) {
+  .vocab-review .vbento-card:hover {
+    box-shadow: var(--e-2);
+    border-color: var(--line-strong);
+  }
+}
+.vocab-review .vbento-head h3 {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.vocab-review .vbento-hero-num {
+  color: var(--moss);
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.vocab-review .vbento-hero-num.is-streak {
+  color: var(--tan-deep);
+}
+
+/* 掌握分布堆叠条 */
+.vocab-review .vocab-stack-bar {
+  background: var(--paper-deep);
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.vocab-review .vocab-stack-seg {
+  border-radius: 3px;
+}
+.vocab-review .seg-mastered { background: var(--moss); }
+.vocab-review .seg-review { background: var(--brass); }
+.vocab-review .seg-learning { background: #D9C08A; }
+.vocab-review .seg-new { background: var(--paper-deep); }
+.vocab-review .vocab-stack-legend {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+}
+.vocab-review .vocab-legend-item i {
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(139, 94, 63, .18);
+}
+
+/* 连胜星徽链 */
+.vocab-review .vbento-week-lbl {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+.vocab-review .vbento-week-badge {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  color: var(--ink-3);
+  transition: background var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out);
+}
+.vocab-review .vbento-week-day.today .vbento-week-badge {
+  border: 1.5px solid var(--tan);
+}
+.vocab-review .vbento-week-day.active .vbento-week-badge {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .4);
+  color: var(--brass-deep);
+}
+
+/* 今日脉搏胶囊 */
+.vocab-review .vbento-pill {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+}
+.vocab-review .vbento-pill span {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+}
+.vocab-review .vbento-pill strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 到期预测柱 */
+.vocab-review .vbento-empty-forecast {
+  background: var(--paper);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-l);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.vocab-review .vocab-forecast-col {
+  border-radius: var(--r-s);
+  transition: background var(--d-1) var(--ease-out);
+}
+.vocab-review .vocab-forecast-col:hover,
+.vocab-review .vocab-forecast-col:focus-visible {
+  background: var(--paper-deep);
+}
+.vocab-review .vocab-forecast-num {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.vocab-review .vocab-forecast-track {
+  border-bottom: 1px solid var(--line-strong);
+}
+.vocab-review .vocab-forecast-bar {
+  background: linear-gradient(180deg, var(--brass), var(--tan-deep));
+  border-radius: 3px 3px 0 0;
+  transition: height var(--d-2) var(--ease-out);
+}
+.vocab-review .vocab-forecast-lbl {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: .02em;
+}
+
+/* 84 天热力矩阵 */
+.vocab-review .vbento-legend-scale {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: .04em;
+}
+.vocab-review .vocab-heat-cell {
+  background: rgba(169, 127, 79, .12);
+  border: 1px solid rgba(139, 94, 63, .1);
+  border-radius: 3px;
+  transition: box-shadow var(--d-1) var(--ease-out);
+}
+.vocab-review .vocab-heat-cell.lv-1 { background: rgba(169, 127, 79, .26); border-color: transparent; }
+.vocab-review .vocab-heat-cell.lv-2 { background: rgba(169, 127, 79, .48); border-color: transparent; }
+.vocab-review .vocab-heat-cell.lv-3 { background: var(--brass); border-color: transparent; }
+.vocab-review .vocab-heat-cell.lv-4 { background: var(--tan-deep); border-color: transparent; }
+.vocab-review .vocab-heat-cell:hover {
+  box-shadow: 0 0 0 1.5px var(--tan);
+}
+
+/* ================================================================
+   9. 弹层（.ql-sheet · 词本广场 · 偏好 · 详情 · 加词）
+   ================================================================ */
+.vocab-review dialog.ql-sheet,
+dialog.ql-sheet.vart-studio-dialog {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-3);
+  color: var(--ink);
+}
+.vocab-review dialog.ql-sheet[open],
+dialog.ql-sheet.vart-studio-dialog[open] {
+  background: var(--sheet);
+  color: var(--ink);
+}
+.vocab-review dialog.ql-sheet::backdrop,
+dialog.ql-sheet.vart-studio-dialog::backdrop {
+  background-color: rgba(28, 22, 15, .22);
+}
+
+.vocab-review .ql-header h3,
+dialog.ql-sheet.vart-studio-dialog .ql-header h3 {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.vocab-review .ql-header .coach-meta,
+dialog.ql-sheet.vart-studio-dialog .ql-header .coach-meta {
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.6;
+  letter-spacing: .01em;
+}
+.vocab-review .ql-header .ql-icon-button,
+dialog.ql-sheet.vart-studio-dialog .ql-header .ql-icon-button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink-3);
+  transition: background var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out);
+}
+.vocab-review .ql-header .ql-icon-button:hover,
+dialog.ql-sheet.vart-studio-dialog .ql-header .ql-icon-button:hover {
+  background: var(--tan-wash);
+  border-color: var(--tan);
+  color: var(--tan-deep);
+}
+.vocab-review .ql-actions,
+dialog.ql-sheet.vart-studio-dialog .ql-actions {
+  border-top: 1px solid var(--line);
+}
+.vocab-review .ql-actions > button,
+dialog.ql-sheet.vart-studio-dialog .ql-actions > button {
+  border-radius: var(--r-m);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: .02em;
+}
+.vocab-review .ql-lookup-error {
+  color: var(--vermilion);
+  font-family: var(--sans);
+  font-size: 12.5px;
+}
+
+/* ---- 词本广场 ---- */
+.vocab-review .vbook-plaza-dialog {
+  background: var(--sheet);
+}
+.vocab-review .vbook-sec-label {
+  border-bottom: 1px dashed var(--line);
+  color: var(--ink-2);
+  padding-bottom: 5px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.vocab-review .vbook-sec-label small {
+  color: var(--ink-2);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.vocab-review .vbook-card,
+.vocab-review .vbook-store-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+  transition: border-color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out),
+              box-shadow var(--d-1) var(--ease-out),
+              transform var(--d-1) var(--ease-spring);
+}
+.vocab-review .vbook-card:hover,
+.vocab-review .vbook-store-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--e-2);
+}
+.vocab-review .vbook-card.is-personal {
+  box-shadow: inset 3px 0 0 var(--tan), var(--e-1);
+}
+.vocab-review .vbook-card.active {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .48);
+  box-shadow: inset 3px 0 0 var(--tan), var(--e-1);
+}
+.vocab-review .vbook-card-head strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.vocab-review .vbook-badge {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.vocab-review .vbook-badge.is-personal {
+  background: var(--tan);
+  border-color: transparent;
+  color: var(--paper);
+}
+.vocab-review .vbook-card-desc {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.55;
+  letter-spacing: .01em;
+}
+.vocab-review .vbook-card-foot,
+.vocab-review .vbook-store-foot {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.vocab-review .vbook-prog-track {
+  background: var(--paper-deep);
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.vocab-review .vbook-prog-track i {
+  background: linear-gradient(90deg, var(--brass), var(--tan-deep));
+  border-radius: var(--r-full);
+}
+.vocab-review .vbook-remove-btn {
+  border-radius: var(--r-s);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: .02em;
+  transition: color var(--d-1) var(--ease-out);
+}
+.vocab-review .vbook-remove-btn:hover {
+  color: var(--vermilion);
+}
+.vocab-review .vbook-mini-chip {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  transition: border-color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out);
+}
+.vocab-review .vbook-mini-chip:hover {
+  border-color: var(--tan);
+}
+.vocab-review .vbook-mini-chip strong {
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.vocab-review .vbook-mini-chip span {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: .02em;
+}
+.vocab-review .vbook-mini-chip.active {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .42);
+}
+.vocab-review .vbook-action-btn {
+  border-radius: var(--r-full);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: .03em;
+}
+.vocab-review .vbook-action-btn.is-import {
+  background: var(--sheet);
+  border: 1px solid rgba(139, 94, 63, .38);
+  color: var(--tan-deep);
+  box-shadow: var(--e-1);
+  transition: background var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out);
+}
+.vocab-review .vbook-action-btn.is-import:hover:not(:disabled) {
+  background: var(--tan);
+  border-color: var(--tan-deep);
+  color: var(--paper);
+}
+
+/* ---- 学习偏好 ---- */
+.vocab-review .vocab-pref-row {
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 11px;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: .01em;
+}
+.vocab-review .vocab-pref-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+.vocab-review .vocab-pref-row > span {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.vocab-review .vocab-pref-row .seg {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+}
+.vocab-review .vocab-pref-row .seg .seg-btn {
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.vocab-review .vocab-pref-row .seg .seg-btn.active {
+  background: var(--sheet);
+  color: var(--tan-deep);
+  font-weight: 700;
+  box-shadow: var(--e-1);
+}
+.vocab-review .spark-switch {
+  background: var(--paper-deep);
+  border: 1px solid var(--line-strong);
+}
+.vocab-review .spark-switch::after {
+  background: var(--sheet);
+  box-shadow: var(--e-1);
+}
+.vocab-review .spark-switch.on {
+  background: linear-gradient(180deg, var(--tan), var(--tan-deep));
+  border-color: var(--tan-deep);
+}
+.vocab-review .spark-switch.on::after {
+  background: var(--paper);
+}
+
+/* ---- 单词详情 ---- */
+.vocab-review dialog.ql-sheet.vocab-detail {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-3);
+}
+/* 词卡封面：六档色调映射到纸墨令牌（暗色随令牌自动切换） */
+.vocab-review dialog.ql-sheet.vocab-toned {
+  --vocab-cover: var(--sheet);
+  --vocab-ink: var(--ink);
+}
+.vocab-review dialog.ql-sheet.vocab-toned[data-tone="0"] { --vocab-cover: var(--tan-wash); }
+.vocab-review dialog.ql-sheet.vocab-toned[data-tone="1"] { --vocab-cover: var(--moss-wash); }
+.vocab-review dialog.ql-sheet.vocab-toned[data-tone="2"] { --vocab-cover: var(--vermilion-wash); }
+.vocab-review dialog.ql-sheet.vocab-toned[data-tone="3"] { --vocab-cover: var(--brass-wash); }
+.vocab-review dialog.ql-sheet.vocab-toned[data-tone="4"] { --vocab-cover: var(--vermilion-wash); }
+.vocab-review dialog.ql-sheet.vocab-toned[data-tone="5"] { --vocab-cover: var(--paper-deep); }
+
+.vocab-review .vocab-detail-top {
+  background: var(--vocab-cover);
+  color: var(--vocab-ink);
+  border-bottom: 1px solid rgba(139, 94, 63, .14);
+}
+.vocab-review .vocab-headword {
+  color: var(--vocab-ink);
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -.012em;
+}
+.vocab-review .vocab-detail-top .vocab-cover[data-length="long"] .vocab-headword {
+  font-size: clamp(22px, 4.8vw, 30px);
+}
+.vocab-review .vocab-detail-top .vocab-cover[data-length="short"] .vocab-headword {
+  font-size: clamp(30px, 6vw, 42px);
+}
+.vocab-review .vocab-initial {
+  color: var(--vocab-ink);
+  opacity: .07;
+}
+.vocab-review .vocab-pronounce,
+.vocab-review .vocab-close {
+  background: color-mix(in srgb, var(--sheet) 58%, transparent);
+  border: 1px solid rgba(139, 94, 63, .18);
+  border-radius: var(--r-full);
+  color: var(--vocab-ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: background var(--d-1) var(--ease-out);
+}
+.vocab-review .vocab-pronounce:hover,
+.vocab-review .vocab-close:hover {
+  background: color-mix(in srgb, var(--sheet) 82%, transparent);
+}
+.vocab-review .vocab-definition {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.74;
+  letter-spacing: .01em;
+}
+.vocab-review .ql-morph-strip {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  color: var(--ink-3);
+}
+.vocab-review .ql-morph-badge {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+.vocab-review .ql-morph-part {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .01em;
+}
+.vocab-review .ql-morph-part b {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.vocab-review .ql-morph-part.is-root {
+  background: var(--brass-wash);
+  border-color: rgba(169, 127, 79, .4);
+  color: var(--brass-deep);
+}
+.vocab-review .ql-morph-part.is-root b {
+  color: var(--brass-deep);
+}
+.vocab-review .vocab-source {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+}
+.vocab-review .vocab-note-box .coach-meta {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+.vocab-review .vocab-note-box textarea {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12.5px;
+}
+.vocab-review .vocab-review-actions {
+  border-top: 1px solid var(--line);
+}
+.vocab-review .vocab-review-action {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: background var(--d-1) var(--ease-out),
+              border-color var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out);
+}
+.vocab-review .vocab-review-action:hover {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .36);
+  color: var(--tan-deep);
+}
+.vocab-review .vocab-review-action.is-master:hover {
+  background: var(--moss-wash);
+  border-color: rgba(63, 114, 81, .38);
+  color: var(--moss);
+}
+.vocab-review .vocab-review-action.is-danger {
+  background: var(--vermilion-wash);
+  border-color: rgba(162, 62, 53, .26);
+  color: var(--vermilion);
+}
+
+/* ---- 添加生词 / 偏好弹窗内的输入 ---- */
+.vocab-review dialog.ql-sheet .inp {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.vocab-review dialog.ql-sheet .inp:focus,
+.vocab-review dialog.ql-sheet .inp:focus-visible {
+  border-color: var(--tan);
+  background: var(--sheet);
+  box-shadow: 0 0 0 3px rgba(169, 127, 79, .16);
+}
+
+/* ================================================================
+   10. AI 生词成文工坊（.vart-*，挂在 App 根层，不包在 .vocab-review 内）
+   ================================================================ */
+dialog.ql-sheet.vart-studio-dialog .vart-body {
+  gap: 12px;
+}
+dialog.ql-sheet.vart-studio-dialog .vart-pick-head strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+dialog.ql-sheet.vart-studio-dialog .vart-quick-pills button {
+  border-radius: var(--r-full);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+dialog.ql-sheet.vart-studio-dialog .vart-candidate-pool {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+}
+dialog.ql-sheet.vart-studio-dialog .vart-chip,
+dialog.ql-sheet.vart-studio-dialog .vart-cand-chip {
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: .01em;
+  transition: border-color var(--d-1) var(--ease-out),
+              background var(--d-1) var(--ease-out),
+              color var(--d-1) var(--ease-out);
+}
+dialog.ql-sheet.vart-studio-dialog .vart-chip:hover,
+dialog.ql-sheet.vart-studio-dialog .vart-cand-chip:hover {
+  border-color: var(--tan);
+  color: var(--tan-deep);
+}
+dialog.ql-sheet.vart-studio-dialog .vart-chip.active,
+dialog.ql-sheet.vart-studio-dialog .vart-cand-chip.active {
+  background: var(--tan-wash);
+  border-color: rgba(139, 94, 63, .44);
+  color: var(--tan-deep);
+}
+dialog.ql-sheet.vart-studio-dialog .vart-cand-chip strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: .01em;
+}
+dialog.ql-sheet.vart-studio-dialog .vart-cand-chip span {
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 10.5px;
+}
+dialog.ql-sheet.vart-studio-dialog .vart-field {
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+dialog.ql-sheet.vart-studio-dialog .vart-field .inp,
+dialog.ql-sheet.vart-studio-dialog .vart-body > .inp {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12.5px;
+}
+dialog.ql-sheet.vart-studio-dialog .vart-field .inp:focus,
+dialog.ql-sheet.vart-studio-dialog .vart-body > .inp:focus {
+  border-color: var(--tan);
+  background: var(--sheet);
+  box-shadow: 0 0 0 3px rgba(169, 127, 79, .16);
+}
+dialog.ql-sheet.vart-studio-dialog .vart-footer {
+  border-top: 1px dashed var(--line);
+}
+dialog.ql-sheet.vart-studio-dialog .vart-cost-info .seg {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+}
+dialog.ql-sheet.vart-studio-dialog .vart-cost-info .seg-btn {
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+}
+dialog.ql-sheet.vart-studio-dialog .vart-cost-info .seg-btn.active {
+  background: var(--sheet);
+  color: var(--tan-deep);
+  font-weight: 700;
+  box-shadow: var(--e-1);
+}
+dialog.ql-sheet.vart-studio-dialog .vart-result-box {
+  background: var(--paper);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-l);
+  padding: 14px 16px;
+}
+dialog.ql-sheet.vart-studio-dialog .vart-res-title {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+dialog.ql-sheet.vart-studio-dialog .vart-res-sum {
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.7;
+}
+dialog.ql-sheet.vart-studio-dialog .coach-meta {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.6;
+  letter-spacing: .01em;
+}
+
+/* ================================================================
+   11. 响应式与容器微调（间距 / 字号，不动布局骨架）
+   ================================================================ */
+@media (max-width: 679px) {
+  .vocab-review .vhub-topbar {
+    padding: 8px 12px;
+  }
+  .vocab-review .vfeed-card-inner::before {
+    inset: 8px;
+    border-radius: calc(var(--r-xl) - 8px);
+  }
+  .vocab-review .vfeed-word-btn {
+    font-size: clamp(34px, 9.6vw, 46px);
+  }
+  .vocab-review .vfeed-gloss-zone {
+    padding: 13px 15px;
+  }
+  .vocab-review .vfeed-grade-pill strong {
+    font-size: 12.5px;
+    letter-spacing: .06em;
+  }
+  .vocab-review .vfeed-grade-pill span {
+    font-size: 9.5px;
+  }
+  .vocab-review .vocab-flashcard.vquiz-card {
+    padding: 20px 18px;
+  }
+  .vocab-review .vfeed-know-tab {
+    font-size: 11.5px;
+  }
+  .vocab-review .vbento-card {
+    padding: 16px 16px;
+  }
+  .vocab-review .vbento-hero-num {
+    font-size: 30px;
+  }
+}
+
+@container vocab-review (min-width: 760px) {
+  .vocab-review .vfeed-gloss-zone {
+    padding: 16px 20px;
+  }
+  .vocab-review .vfeed-gloss-content {
+    font-size: 15.5px;
+  }
+  .vocab-review .vlist-card {
+    padding: 13px 16px;
+  }
+  .vocab-review .vbento-card {
+    padding: 20px 22px;
+  }
+  .vocab-review .vfeed-know-tab {
+    font-size: 12.5px;
+  }
+}
+
+@media (min-width: 900px) {
+  .vocab-review .vhub-topbar {
+    padding: 10px 20px;
+  }
+  .vocab-review .vfeed-word-btn {
+    font-size: clamp(48px, 4.4vw, 60px);
+  }
+  .vocab-review .vbento-hero-num {
+    font-size: 34px;
+  }
+}
+
+/* 大触控屏：保留键帽厚度同时抬高最小可点高度的一半边距 */
+@media (pointer: coarse) {
+  .vocab-review .vfeed-grade-pill {
+    padding-block: 5px;
+  }
+  .vocab-review .vfeed-grade-pill:active {
+    transform: translateY(2px);
+  }
+}
+
+/* 触屏无 hover：取消位移类 hover，避免点击后残留偏移（颜色/描边反馈保留） */
+@media (hover: none) {
+  .vocab-review .vlist-card:hover,
+  .vocab-review .vocab-choice-btn:hover:not(:disabled),
+  .vocab-review .vmatch-tile:hover:not(:disabled),
+  .vocab-review .vfeed-rail-btn:hover .vfeed-rail-ic,
+  .vocab-review .vbook-card:hover,
+  .vocab-review .vbook-store-card:hover,
+  .vocab-review .vfeed-speak-pill:hover,
+  .vocab-review .vquiz-listen-orb:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vocab-review .vlist-card:hover,
+  .vocab-review .vocab-choice-btn:hover:not(:disabled),
+  .vocab-review .vmatch-tile:hover:not(:disabled),
+  .vocab-review .vfeed-rail-btn:hover .vfeed-rail-ic,
+  .vocab-review .vhub-deck-btn:active,
+  .vocab-review .vfeed-grade-pill:active {
+    transform: none;
+  }
+}
+
+/* ==================================================================
+   刷词卡重构：字帖页 → 编辑式词卡（保留上下滑动画）
+   ================================================================== */
+.vocab-review { background: var(--paper); }
+
+/* 顶部条：极简 */
+.vhub-topbar { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.vhub-deck-btn {
+  border: 0;
+  background: none;
+  padding: 4px 2px;
+  border-radius: 0;
+}
+.vhub-deck-name {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.vhub-deck-count {
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.vhub-nav { background: transparent; border: 0; padding: 0; gap: 4px; }
+.vhub-nav-btn {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: transparent;
+}
+.vhub-nav-btn.active {
+  background: var(--tan-wash);
+  color: var(--tan-deep);
+  font-weight: 700;
+}
+
+/* 卡面：一张无框大纸 */
+.vfeed-card-inner {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(27, 26, 24, .04);
+  padding: 34px 40px 26px;
+}
+.vfeed-progress-badge {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  color: var(--ink-3);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* 词头：最大字号、紧字距 */
+.vfeed-word-btn {
+  font-family: var(--serif);
+  font-size: clamp(42px, 5.4vw, 62px);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.vfeed-phonetic-bar { gap: 10px; margin-top: 10px; }
+.vfeed-phonetic {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--ink-3);
+  letter-spacing: .01em;
+}
+.vfeed-speak-pill,
+.vfeed-accent-chip {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-3);
+  border-radius: 999px;
+}
+.vfeed-pos-tag {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.vocab-stage-pill {
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: .08em;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-3);
+}
+
+/* 释义：一张纸条 */
+.vfeed-gloss-zone {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--tan);
+  border-radius: 4px 12px 12px 4px;
+  background: var(--paper);
+  padding: 16px 18px;
+}
+.vfeed-plain-meaning { font-size: 17px; line-height: 1.75; color: var(--ink); }
+.vfeed-mask-veil span {
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  color: var(--ink-3);
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  padding: 5px 14px;
+  background: var(--sheet);
+}
+
+/* 知识区：下划线 tab */
+.vfeed-know-box { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 4px; }
+.vfeed-know-tabs { gap: 20px; background: none; border: 0; padding: 0; }
+.vfeed-know-tab {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 10px 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+}
+.vfeed-know-tab.active {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--tan);
+  background: none;
+  box-shadow: none;
+}
+.vfeed-ex-en { font-family: var(--serif); font-size: 17px; line-height: 1.8; color: var(--ink); }
+.vfeed-ex-hit { background: linear-gradient(180deg, transparent 62%, rgba(139, 103, 82, .22) 0); font-weight: 700; }
+.vfeed-ex-zh { color: var(--ink-2); font-size: 13.5px; }
+.vfeed-ex-src { color: var(--ink-3); font-size: 10.5px; letter-spacing: .06em; }
+
+/* 评分：四格细键 */
+.vfeed-bottom-bar { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 18px; }
+.vfeed-grade-pills { gap: 8px; }
+.vfeed-grade-pill {
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  background: var(--sheet) !important;
+  box-shadow: none !important;
+  padding: 10px 6px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--ink-2) !important;
+}
+.vfeed-grade-pill:hover { border-color: var(--tan) !important; background: var(--tan-wash) !important; }
+.vfeed-grade-pill .g-again, .vfeed-grade-pill.g-again { color: var(--vermilion) !important; }
+.vfeed-grade-pill small { font-size: 10px !important; color: var(--ink-3) !important; }
+.vfeed-undo-pill {
+  border: 1px solid var(--line) !important;
+  background: var(--sheet) !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  color: var(--ink-3) !important;
+}
+.vfeed-ruler { height: 2px; background: var(--line); border-radius: 99px; }
+.vfeed-ruler-fill { background: var(--tan); border-radius: 99px; }
+
+/* 右轨：细线圆钮 */
+.vfeed-rail-btn {
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink-3);
+  border-radius: 14px;
+}
+.vfeed-rail-btn:hover { border-color: var(--tan); color: var(--tan-deep); }
+.vfeed-rail-btn.is-starred { color: var(--tan-deep); border-color: rgba(139, 103, 82, .4); }
+
+/* 词表：目录行 */
+.vlist-card {
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 13px 4px !important;
+}
+.vlist-card:hover { background: rgba(139, 103, 82, .03) !important; }
+.vocab-row-word { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); }
+.vlist-pos-chip { border: 1px solid var(--line); background: transparent; color: var(--ink-3); border-radius: 6px; }
+.vlist-root-note { color: var(--ink-3); font-size: 11px; }
+
+/* 统计 Bento：细线卡 */
+.vbento-card { border: 1px solid var(--line); border-radius: 16px; box-shadow: none; background: var(--sheet); }
+.vbento-hero-num { font-family: var(--serif); letter-spacing: -.02em; }
+.vocab-heat-cell { border-radius: 3px; }
+
+/* 统计页热力图卡：与 Bento 同宽同高节奏 */
+.vbento-grid .lib-heat-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sheet);
+  padding: 16px 18px 14px;
+  display: block;
+}
+.vbento-grid .lib-heat-head { margin-bottom: 12px; }
+.vbento-grid .lib-heat-head h3 { font-family: var(--serif); font-size: 14.5px; }
+.vbento-grid .lib-heat-col i { border-radius: 3px; }

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用疑问与想法讨论
+    url: https://github.com/LilZeeCN/yingweida/discussions
+    about: 安装、题库导入、API 接口配置等使用问题，或还没想清楚的新点子，请到 Discussions 发帖。

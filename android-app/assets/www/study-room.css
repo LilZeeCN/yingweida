@@ -1,0 +1,680 @@
+/* 纸墨书房沿用英味达原有的浅灰暖白与深色主题。 */
+:root[data-ywd-preview] {
+  --serif: Georgia, "Songti SC", "Noto Serif SC", serif;
+  --study-gutter: clamp(12px, 2.3vw, 28px);
+}
+
+:root[data-ywd-preview]::after {
+  filter: grayscale(1);
+  opacity: .42;
+}
+
+[data-ywd-preview] .rail-logo {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+}
+
+[data-ywd-preview] .rail-item {
+  min-height: 54px;
+  position: relative;
+}
+
+[data-ywd-preview] .rail-review-dot {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--err);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+[data-ywd-preview] .rail-item[data-testid="nav-settings"] {
+  margin-top: 8px;
+}
+
+[data-ywd-preview] .app-col:not([data-page="practice"]) .hdr-title {
+  font: 700 22px/1.3 var(--serif);
+}
+
+[data-ywd-preview] .app-col:not([data-page="practice"]) :is(.hdr-preview-beta, .hdr-points) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[data-ywd-preview] .hdr-preview-beta {
+  background: var(--soft);
+  color: var(--muted);
+}
+
+[data-ywd-preview] .app-col:not([data-page="practice"]) .hdr-points {
+  background: var(--accent-bg);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--line));
+  color: var(--accent);
+  box-shadow: var(--e-1);
+}
+
+[data-ywd-preview] .app-col:not([data-page="practice"]) .hdr-theme {
+  width: 40px;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--e-1);
+}
+
+[data-ywd-preview] .cab-hero-title {
+  font: 700 clamp(26px, 4vw, 34px)/1.35 var(--serif);
+}
+
+[data-ywd-preview] .cab-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[data-ywd-preview] .cab-summary > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: var(--e-1);
+  font-size: 12px;
+}
+
+[data-ywd-preview] .cab-summary b {
+  color: var(--text);
+  font: 700 19px/1.35 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-ywd-preview] .fold-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 242px), 1fr));
+  gap: 28px 22px;
+  padding-block: 18px 28px;
+}
+
+[data-ywd-preview] .fold-box {
+  isolation: isolate;
+  padding: 36px 18px 16px;
+  border-color: var(--line);
+  background: linear-gradient(var(--surface), var(--soft));
+  box-shadow: var(--e-2);
+}
+
+[data-ywd-preview] .fold-box::before,
+[data-ywd-preview] .fold-box::after {
+  border-color: var(--line);
+  background: var(--soft);
+  box-shadow: var(--e-1);
+}
+
+[data-ywd-preview] .fold-tab {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+[data-ywd-preview] .fold-spines i:not(.more) {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--surface) 68%, var(--fspine)),
+    color-mix(in srgb, var(--soft) 72%, var(--fspine)));
+  color: var(--text);
+  box-shadow: var(--e-1);
+}
+
+[data-ywd-preview] .fold-spines {
+  height: 108px;
+}
+
+[data-ywd-preview] .fold-new {
+  min-height: 208px;
+  border-color: color-mix(in srgb, var(--line) 78%, var(--muted));
+  background: var(--surface);
+}
+
+[data-ywd-preview] .paper-card {
+  position: relative;
+  border-radius: var(--r-l);
+}
+
+[data-ywd-preview] .paper-card.current {
+  box-shadow: var(--e-2);
+}
+
+[data-ywd-preview] .paper-card.current::before {
+  content: "";
+  position: absolute;
+  inset-block: 12px;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(var(--brass), var(--tan-deep));
+}
+
+[data-ywd-preview] .paper-card-title {
+  font-family: var(--serif);
+}
+
+/* 书架：正式读物、筛选与精装书卡。 */
+[data-ywd-preview] .bookshelf-board {
+  padding: var(--study-gutter);
+}
+
+[data-ywd-preview] .bookshelf-content {
+  width: min(100%, 1240px);
+}
+
+[data-ywd-preview] .bookshelf-hero {
+  grid-template-columns: clamp(116px, 17vw, 168px) minmax(0, 1fr);
+  gap: clamp(14px, 2.4vw, 28px);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--e-2);
+}
+
+[data-ywd-preview] :is(.bookshelf-hero-cover, .book-cover) {
+  border-radius: 9px 5px 5px 9px;
+}
+
+[data-ywd-preview] .bookshelf-hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 24px;
+  margin: 4px 0;
+}
+
+[data-ywd-preview] .bookshelf-hero-metrics div { display: flex; align-items: baseline; gap: 5px; }
+[data-ywd-preview] .bookshelf-hero-metrics dt { order: 1; color: var(--muted); font-size: 11px; }
+[data-ywd-preview] .bookshelf-hero-metrics dd { margin: 0; font: 700 17px var(--serif); }
+[data-ywd-preview] .bookshelf-hero-prog { max-width: 560px; }
+[data-ywd-preview] .bookshelf-content .bookshelf-toolbar { padding: 0; border: 0; }
+
+[data-ywd-preview] .bookshelf-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 218px), 1fr));
+}
+
+[data-ywd-preview] .book-card .book-cover {
+  align-self: center;
+  width: min(126px, calc(100% - 20px));
+  min-height: 158px;
+  margin: 14px 0;
+  padding: 34px 9px 10px 16px;
+  box-shadow: var(--e-2);
+}
+
+[data-ywd-preview] .book-card .book-cover-title { font-size: 13px; }
+[data-ywd-preview] .book-card .book-format-badge { top: 9px; left: 13px; }
+[data-ywd-preview] .book-card .book-more-btn { top: 6px; right: 5px; }
+[data-ywd-preview] .book-card-info { border-top: 1px dashed var(--line); }
+[data-ywd-preview] .book-card-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 15px/1.4 var(--serif); }
+
+/* 阅览页：页眉、段落译文与浮动翻页坞。 */
+[data-ywd-preview] .reader-running-head {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 36px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 8px;
+  color: var(--reader-muted);
+  background: var(--reader-bg);
+  font: 600 12px/1.4 var(--serif);
+  letter-spacing: .09em;
+}
+
+[data-ywd-preview] .reader-running-head span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-ywd-preview] .reader-running-head::before,
+[data-ywd-preview] .reader-running-head::after { content: ""; width: 34px; height: 1px; flex-shrink: 0; background: var(--reader-line); }
+
+[data-ywd-preview] .reader-overlay-top {
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: none;
+  padding: 16px var(--study-gutter) 24px;
+  gap: 12px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--reader-bg, var(--bg)) calc(100% - 16px), transparent);
+  box-shadow: none;
+  backdrop-filter: none;
+  pointer-events: none;
+  animation: study-reader-menu-in var(--d-3) var(--ease-outq) both;
+}
+
+@keyframes study-reader-menu-in {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+[data-ywd-preview] .reader-topbar-title { font-size: 17px; }
+[data-ywd-preview] .reader-overlay-top :is(.reader-back-btn, .reader-tool-btn) {
+  height: 40px;
+  border: 1px solid var(--reader-line);
+  border-radius: 12px;
+  background: var(--reader-surface);
+  pointer-events: auto;
+  box-shadow: var(--e-1);
+}
+[data-ywd-preview] .reader-overlay-top :is(.reader-back-btn, .reader-tool-btn):hover { background: var(--reader-soft); }
+
+[data-ywd-preview] .reader-overlay-bottom {
+  bottom: clamp(12px, 2.6vh, 26px);
+  width: min(calc(100% - 24px), 720px);
+  padding: 14px 18px;
+  gap: 12px;
+  border: 1px solid var(--reader-line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-2);
+}
+
+[data-ywd-preview] .reader-overlay-nav { gap: 12px; }
+[data-ywd-preview] .reader-nav-circle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--reader-line);
+  border-radius: 12px;
+  background: var(--reader-surface);
+}
+[data-ywd-preview] .reader-overlay-nav .reader-progress-track { height: 8px; }
+[data-ywd-preview] .reader-overlay-nav .reader-scrubber::-webkit-slider-runnable-track { height: 8px; }
+[data-ywd-preview] .reader-overlay-nav .reader-scrubber::-webkit-slider-thumb { margin-top: -4px; }
+[data-ywd-preview] .reader-dock-position { min-width: 43px; text-align: center; color: var(--reader-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+[data-ywd-preview] .reader-overlay-quick { display: grid; grid-template-columns: 1fr auto 1fr; padding-top: 0; }
+[data-ywd-preview] .reader-quick-font { display: inline-flex; }
+[data-ywd-preview] .reader-quick-font button { border: 1px solid var(--reader-line); background: var(--reader-surface); }
+[data-ywd-preview] .reader-quick-mode { justify-self: end; }
+[data-ywd-preview] .book-para-translation { border-inline-start: 3px solid var(--reader-accent); }
+
+/* 生词本：整页词卡、进度页签、四档复习键。 */
+[data-ywd-preview] .vhub-topbar { padding: 10px var(--study-gutter); }
+[data-ywd-preview] .vhub-nav { border-radius: 13px; }
+[data-ywd-preview] .vhub-nav-btn { border-radius: 9px; }
+[data-ywd-preview] .vfeed-wrap { background: var(--bg); }
+[data-ywd-preview] .vfeed-card-inner { width: min(100%, 1040px); padding: 14px var(--study-gutter); }
+
+[data-ywd-preview] .vfeed-stage {
+  position: relative;
+  justify-content: safe center;
+  padding: 34px 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: linear-gradient(90deg, var(--accent) var(--card-progress, 0%), var(--line) 0) no-repeat top / 100% 3px, var(--surface);
+  box-shadow: var(--e-2);
+  scrollbar-gutter: stable;
+}
+
+[data-ywd-preview] .vfeed-card-count { position: absolute; top: 12px; right: 18px; color: var(--muted); font: 600 12px var(--serif); font-variant-numeric: tabular-nums; }
+[data-ywd-preview] .vfeed-word-btn { font-size: clamp(35px, 6vw, 62px); }
+[data-ywd-preview] .vfeed-inline-tools { display: inline-flex; flex-wrap: wrap; justify-content: center; }
+[data-ywd-preview] .vfeed-rail { display: none; }
+[data-ywd-preview] .vfeed-know-tabs { border-radius: 12px; background: var(--soft); }
+[data-ywd-preview] .vfeed-bottom-bar { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
+[data-ywd-preview] .vfeed-bottom-side.is-left:empty,
+[data-ywd-preview] .vfeed-bottom-side.is-right { display: none; }
+[data-ywd-preview] .vfeed-grade-pill { min-height: 52px; box-shadow: 0 2px 0 var(--line); }
+[data-ywd-preview] .vlist-card,
+[data-ywd-preview] .vbento-card { border-radius: var(--r-l); box-shadow: var(--e-1); }
+[data-ywd-preview] .vlist-stage-dots { display: flex; gap: 4px; }
+[data-ywd-preview] .vlist-stage-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+[data-ywd-preview] .vlist-stage-dots .done { background: var(--accent); }
+[data-ywd-preview] .vquiz-card { border-radius: var(--r-xl); box-shadow: var(--e-2); }
+
+@container vocab-review (min-width: 790px) {
+  [data-ywd-preview] .vocab-compact-list {
+    display: grid;
+    grid-template-columns: repeat(var(--vocab-wide-columns, 1), minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  [data-ywd-preview] [data-wide-columns]:not([data-wide-columns="1"]) .vlist-card { flex-wrap: wrap; }
+  [data-ywd-preview] [data-wide-columns]:not([data-wide-columns="1"]) .vocab-row-main { flex-basis: 100%; }
+  [data-ywd-preview] .vlist-load-more { grid-column: 1 / -1; }
+}
+
+/* 错题复盘：筛选条、空态与带证据的错因纸卡。 */
+[data-ywd-preview] .mistake-toolbar { background: transparent !important; border: 0 !important; padding: 0 !important; }
+[data-ywd-preview] .mistake-filters { padding: 4px; border: 1px solid var(--line); border-radius: 13px; background: var(--soft); }
+[data-ywd-preview] .mistake-search { margin-inline-start: auto; order: 1; }
+[data-ywd-preview] .mistake-mastered { order: 2; }
+[data-ywd-preview] .mistake-card-list { grid-template-columns: minmax(0, 1fr) !important; }
+[data-ywd-preview] .mistake-note { box-shadow: var(--e-1); }
+[data-ywd-preview] .mistake-reason { padding: 10px 12px; border-radius: 9px; background: var(--soft); }
+[data-ywd-preview] .mistake-verdict { display: flex; gap: 6px; font-weight: 600; }
+[data-ywd-preview] .mistake-verdict span { padding: 3px 8px; border-radius: 999px; color: var(--err); background: var(--err-bg); }
+[data-ywd-preview] .mistake-verdict span + span { color: var(--ok); background: var(--ok-bg); }
+
+[data-ywd-preview] .mistake-empty {
+  width: min(100%, 820px);
+  margin: clamp(20px, 9vh, 100px) auto 0;
+  display: grid;
+  grid-template-columns: clamp(96px, 18vw, 190px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 54px);
+  padding: clamp(16px, 4vw, 42px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-1);
+}
+
+[data-ywd-preview] .mistake-empty-art {
+  width: 76%;
+  max-width: 130px;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--err);
+  box-shadow: 5px 5px 0 var(--surface), 6px 6px 0 var(--line), var(--e-2);
+  transform: rotate(-6deg);
+}
+[data-ywd-preview] .mistake-empty-copy { display: grid; gap: 10px; justify-items: start; }
+[data-ywd-preview] .mistake-empty-copy h2 { font: 700 clamp(23px, 3.3vw, 33px)/1.3 var(--serif); }
+[data-ywd-preview] .mistake-empty-copy p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+/* AI 技能桌与成长行动清单。 */
+[data-ywd-preview] .tutor-thread { width: min(100%, 920px); }
+[data-ywd-preview] .tutor-welcome { padding-top: clamp(14px, 4vh, 44px); }
+[data-ywd-preview] .tutor-welcome-title { font-size: clamp(24px, 3.4vw, 38px); }
+[data-ywd-preview] .tutor-welcome-emblem { border-radius: 18px; background: var(--text); color: var(--bg); box-shadow: var(--e-2); }
+[data-ywd-preview] .tutor-skills-grid { max-width: 880px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 12px; }
+[data-ywd-preview] .tutor-welcome-card { flex-direction: row; min-height: 82px; border-radius: var(--r-l); box-shadow: var(--e-1); }
+[data-ywd-preview] .tutor-card-icon { flex-shrink: 0; }
+[data-ywd-preview] .tutor-welcome-card[data-skill-category="深度阅读"] .tutor-card-icon,
+[data-ywd-preview] .tutor-welcome-card[data-skill-category="思维边界"] .tutor-card-icon { background: var(--ok-bg); color: var(--ok); }
+[data-ywd-preview] .tutor-composer { width: min(100%, 880px); border-radius: var(--r-xl); box-shadow: var(--e-2); }
+[data-ywd-preview] .tutor-composer-inp { resize: vertical; min-height: 46px; max-height: 140px; line-height: 1.55; }
+[data-ywd-preview] [data-page="ai"] .toast-pill { top: 76px; bottom: auto; }
+[data-ywd-preview] [data-page="vocab"] .toast-pill { top: 132px; bottom: auto; }
+
+[data-ywd-preview] .growth-plan-hub { width: min(100%, 1240px); padding: var(--study-gutter); gap: 16px; }
+[data-ywd-preview] .gplan-desk { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+[data-ywd-preview] .gplan-main { display: grid; gap: 10px; min-width: 0; }
+[data-ywd-preview] .gplan-desk .gplan-trio-grid { grid-template-columns: minmax(0, 1fr); }
+[data-ywd-preview] .gplan-desk .coach-card { padding: 16px; border-radius: var(--r-l); box-shadow: var(--e-1); }
+[data-ywd-preview] .gplan-desk .gplan-tasks-card { padding: 20px; border-radius: var(--r-xl); }
+[data-ywd-preview] .gplan-sec-head h3 { font: 700 23px/1.35 var(--serif); }
+[data-ywd-preview] .gplan-task-row { align-items: center; min-height: 58px; }
+[data-ywd-preview] .gplan-add-form { order: 2; margin-top: 8px; }
+[data-ywd-preview] .gplan-progress {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--task-progress), var(--soft) 0);
+}
+[data-ywd-preview] .gplan-progress span { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); font-weight: 700; }
+
+/* 积分中心与设置各自可达，使用真实余额与系统配置。 */
+[data-ywd-preview] [data-page="credits"] .points-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  border: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  align-items: start;
+}
+[data-ywd-preview] :is(.points-head, .points-notice, .points-packs, .points-guide) { grid-column: 1 / -1; }
+[data-ywd-preview] .points-head h2 { font: 700 22px/1.35 var(--serif) !important; }
+[data-ywd-preview] .points-dashboard :is(.points-balance, .points-redeem, .points-packs, .points-guide) {
+  padding: 18px !important;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface) !important;
+  box-shadow: var(--e-1);
+}
+[data-ywd-preview] .points-balance [data-testid="beta-quota-text"] { font: 700 clamp(30px, 5vw, 48px)/1.15 var(--serif) !important; }
+[data-ywd-preview] .points-pack-grid button { min-height: 108px; overflow-wrap: anywhere; }
+[data-ywd-preview] .points-pack-grid button > div:nth-last-child(3) { font-family: var(--serif); }
+
+[data-ywd-preview] [data-page="settings"] .settings-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start; }
+[data-ywd-preview] [data-page="settings"] :is(.coach-card, .pen-settings-card, .model-settings-card) {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: var(--e-1);
+}
+[data-ywd-preview] [data-page="settings"] :is(.pen-settings-card, .model-settings-card) { grid-column: 1 / -1; }
+[data-ywd-preview] [data-page="settings"] h2:not(.ql-headword) { font: 700 19px/1.35 var(--serif) !important; }
+[data-ywd-preview] [data-page="settings"] .setting-toggle + .setting-toggle { border-top: 1px solid var(--line); }
+/* 旧的 42×24 小开关已下线：滑块用了 inset:3px auto 3px 3px + width:16，
+   高度被拉成 24 而轨道只有 24，球会从轨道里冒出来。
+   现在统一走 shell.css 里的 48×28 纸感开关。 */
+
+[data-ywd-preview] .paper-import-layer {
+  width: min(560px, calc(100% - 24px));
+  max-height: 86dvh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-xl);
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--e-3);
+}
+[data-ywd-preview] .paper-import-layer::backdrop { background: rgba(28, 26, 24, .34); }
+[data-ywd-preview] .paper-import-layer > .coach-card { width: 100% !important; border-radius: inherit; }
+
+@container (max-width: 690px) {
+  [data-ywd-preview] :is(.gplan-desk, [data-page="credits"] .points-dashboard, [data-page="settings"] .settings-content) { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  [data-ywd-preview] .bookshelf-hero { grid-template-columns: minmax(0, 1fr); }
+  [data-ywd-preview] .bookshelf-hero-cover { display: none; }
+  [data-ywd-preview] .bookshelf-hero-sec-btn { display: inline-flex; }
+  [data-ywd-preview] .bookshelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ywd-preview] .book-card .book-cover { min-height: 135px; }
+  [data-ywd-preview] .mistake-empty { grid-template-columns: minmax(0, 1fr); }
+  [data-ywd-preview] .mistake-empty-art { width: 64px; justify-self: start; }
+  [data-ywd-preview] .vlist-stage-dots { display: none; }
+  [data-ywd-preview] .reader-running-head::before,
+  [data-ywd-preview] .reader-running-head::after { width: 18px; }
+  [data-ywd-preview] .reader-overlay-top { gap: 8px; padding: 10px 10px 16px; }
+  [data-ywd-preview] .reader-topbar-title { font-size: 13px; }
+  [data-ywd-preview] .reader-overlay-top :is(.reader-back-btn, .reader-tool-btn) { height: 36px; }
+  [data-ywd-preview] .reader-overlay-bottom { padding: 10px 12px; gap: 10px; }
+  [data-ywd-preview] .reader-overlay-quick { grid-template-columns: minmax(0, 1fr) auto; }
+  [data-ywd-preview] .reader-quick-mode { grid-column: 1 / -1; justify-self: end; }
+  [data-ywd-preview] [data-page="credits"] .points-pack-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+@media (min-width: 900px) {
+  [data-ywd-preview] .app-col:not([data-page="practice"]) .hdr {
+    padding: 14px 28px;
+  }
+
+  [data-ywd-preview] .app-col:not([data-page="practice"]) .hdr-copy {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  [data-ywd-preview] .app-col:not([data-page="practice"]) .hdr-heading {
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+
+  [data-ywd-preview] .scroller {
+    width: 100%;
+    max-width: 1320px;
+    padding: 24px 28px 40px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 719px) {
+  [data-ywd-preview] .app-col:not([data-page="practice"]) .hdr-preview-beta {
+    display: none;
+  }
+
+  [data-ywd-preview] .app-col:not([data-page="practice"]) .hdr-title {
+    font-size: 19px;
+  }
+
+  [data-ywd-preview] .fold-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 152px), 1fr));
+    gap: 24px 12px;
+  }
+
+  [data-ywd-preview] .fold-box {
+    padding: 29px 10px 12px;
+  }
+
+  [data-ywd-preview] .fold-new {
+    min-height: 160px;
+  }
+
+  [data-ywd-preview] .fold-spines {
+    height: 78px;
+  }
+}
+
+/* ==========================================================================
+   生词本 · 词卡（2026-11-30）
+   问题：单列竖排在平板上放不下——单词 + 释义 + 六个知识页签 + 词根家族，
+   一屏装不住，必须下滑才能看全词根词缀。
+   解法：宽屏改成「词条页 + 知识页」左右对开，像翻开的词典；
+        右栏独占全部行高，词根家族一次全露出来。
+   ========================================================================== */
+@media (min-width: 1000px) {
+  [data-ywd-preview] .vfeed-stage {
+    display: grid;
+    grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "head  know"
+      "gloss know"
+      "rest  know";
+    column-gap: 30px;
+    row-gap: 0;
+    align-items: start;
+    align-content: stretch;
+    overflow: hidden;
+  }
+  [data-ywd-preview] .vfeed-stage > .vfeed-head-area { grid-area: head; }
+  [data-ywd-preview] .vfeed-stage > .vfeed-gloss-zone { grid-area: gloss; }
+  /* 卡片计数徽标与其它零散块不参与栅格，绝对定位由原样式接管 */
+  [data-ywd-preview] .vfeed-stage > .vfeed-card-count { position: absolute; }
+
+  /* 右栏：知识页 */
+  /* 左词右知识：页签留在右栏顶部，正文在其下 —— 不改成上下结构 */
+  [data-ywd-preview] .vfeed-stage > .vfeed-know-box {
+    grid-area: know;
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 2px 0 0 26px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  /* 页签按内容收窄（曾经 width:100% 把它拉满右栏，4 格又长又扁） */
+  [data-ywd-preview] .vfeed-stage > .vfeed-know-box > .seg-goo {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 14px;
+    min-height: 36px;
+    padding: 3px;
+  }
+  [data-ywd-preview] .vfeed-stage > .vfeed-know-box > .vfeed-know-panel {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2px 4px 4px 0;
+    scrollbar-width: thin;
+  }
+
+  /* 左栏收紧节奏，给右栏腾出行高 */
+  [data-ywd-preview] .vfeed-head-area { padding-bottom: 0; }
+  [data-ywd-preview] .vfeed-gloss-zone { margin-top: 16px; padding: 13px 15px; }
+  /* 两栏对开时左栏变窄：词头按栏宽收缩，长词不再被折成 "artifici / al" */
+  [data-ywd-preview] .vfeed-word-btn {
+    font-size: clamp(28px, 3.4vw, 44px);
+    letter-spacing: -.02em;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  [data-ywd-preview] .vfeed-phonetic-bar { margin-top: 8px; }
+  [data-ywd-preview] .vfeed-bottom-bar { margin-top: 10px; padding-top: 10px; }
+  [data-ywd-preview] .vfeed-grade-pill { min-height: 46px; }
+}
+
+/* 词根家族与例句在窄栏里更紧凑一点 */
+[data-ywd-preview] .vfeed-morph-blocks { gap: 6px; flex-wrap: wrap; }
+[data-ywd-preview] .vfeed-morph-story { margin-top: 8px; line-height: 1.62; font-size: 12.5px; }
+[data-ywd-preview] .vfeed-morph-family { margin-top: 8px; }
+
+/* 书名浮标：进入正文即退场（下滑隐藏 / 上滑或回顶召回），不再压在文字上方 */
+[data-ywd-preview] .reader-running-head {
+  transition:
+    opacity 260ms var(--ease-outq, ease),
+    transform 320ms var(--ease-outq, ease);
+  opacity: .9;
+}
+[data-ywd-preview] .reader-running-head.is-away {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-12px);
+  pointer-events: none;
+}
+
+/* 词头防溢出：两栏对开时左栏必须裁切而不是撑破 */
+[data-ywd-preview] .vfeed-head-area { min-width: 0; overflow: hidden; }
+[data-ywd-preview] .vfeed-word-btn {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 开源书库：纸墨书房主题贴合 */
+[data-ywd-preview] .lib-topbar,
+[data-ywd-preview] .lib-search-bar,
+[data-ywd-preview] .lib-tabs-row {
+  width: min(100%, 1240px);
+  padding-inline: var(--study-gutter);
+}
+[data-ywd-preview] .lib-content {
+  width: min(100%, 1240px);
+}
+[data-ywd-preview] .lib-book-card {
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+}
+[data-ywd-preview] .lib-book-cover {
+  border-radius: 8px 5px 5px 8px;
+  box-shadow: var(--e-2);
+}

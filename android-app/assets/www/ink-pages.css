@@ -1,0 +1,496 @@
+/* ==================================================================
+   英味达 · 纸墨书房（真机换皮层 · 页面级）
+   ink-pages.css — 真题库 / 卷柜 / 精听与阅读作答 / 错题本 / 阅读器外壳
+   配色：App 原版（纸 #FAF9F7 / 面 #FFFFFF / 强调 #8B6752）
+   只改视觉：颜色、字、边框、圆角、阴影、间距（±4px）、状态。
+   ================================================================== */
+
+/* ---------- 真题库 · 卷柜 ---------- */
+.cab-title, .cab-hero-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+.cab-hero-sub, .cab-sub, .cab-hero-sub {
+  color: var(--ink-3);
+  font-size: var(--fs-caption);
+}
+.cab-hero-row { align-items: flex-end; }
+
+/* 卷宗盒：牛皮纸档案袋质感 */
+.fold-box {
+  background: linear-gradient(180deg, #FFFDFA 0%, #FFFCF7 62%, #FBF7F1 100%);
+  border: 1px solid rgba(139, 103, 82, .22);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27, 26, 24, .05);
+  transition: border-color 120ms, box-shadow 120ms;
+}
+:root[data-theme="dark"] .fold-box {
+  background: linear-gradient(180deg, #2A2724 0%, #262320 70%, #232019 100%);
+  border-color: rgba(213, 174, 145, .18);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fold-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(27, 26, 24, .08);
+    border-color: rgba(139, 103, 82, .38);
+  }
+}
+.fold-tab {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .02em;
+}
+.fold-box .fold-tab::before { background: var(--ftone, var(--tan)); }
+.fold-box .fold-meta, .fold-box .fold-state { color: var(--ink-3); }
+.fold-box .fold-meta b {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.fold-spines i {
+  background: #FFFDFA;
+  border: 1px solid rgba(139, 103, 82, .18);
+  border-radius: 3px;
+  color: var(--ink-2);
+  font-size: 9px;
+  box-shadow: 0 1px 1px rgba(27, 26, 24, .05);
+}
+:root[data-theme="dark"] .fold-spines i { background: #2F2B27; border-color: rgba(213, 174, 145, .16); color: var(--ink-2); }
+.fold-bar {
+  background: var(--paper-deep);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.fold-bar i {
+  background: linear-gradient(90deg, var(--brass), var(--tan-deep));
+  border-radius: 99px;
+}
+.fold-new {
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  color: var(--ink-3);
+  background: transparent;
+  transition: border-color var(--d-1), color var(--d-1), background var(--d-1);
+}
+.fold-new:hover { border-color: var(--tan); color: var(--tan-deep); background: var(--tan-wash); }
+.folder-chip, .folder-pick {
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink-2);
+}
+.folder-pick.is-current, .folder-pick[aria-pressed="true"] {
+  background: var(--tan-wash);
+  border-color: rgba(139, 103, 82, .4);
+  color: var(--tan-deep);
+  font-weight: 700;
+}
+
+/* 试卷卡 */
+.paper-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+  transition: border-color 120ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .paper-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--e-2);
+    border-color: rgba(139, 103, 82, .3);
+  }
+}
+.paper-card-title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+.paper-card-meta, .paper-card-footer, .paper-card-details { color: var(--ink-3); }
+.paper-card-tag {
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  padding: 2px 9px;
+}
+.paper-card-tag:first-child { color: var(--tan-deep); background: var(--tan-wash); border-color: rgba(139, 103, 82, .28); }
+.paper-card-status {
+  font-size: var(--fs-micro);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.paper-card-status.is-current { color: var(--brass-deep); font-weight: 700; }
+.paper-card-toggle {
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink-3);
+}
+.paper-card-toggle:hover { border-color: var(--tan); color: var(--tan-deep); }
+.paper-card-remove { color: var(--ink-3); border-radius: 50%; }
+.paper-card-remove:hover { color: var(--vermilion); background: var(--vermilion-wash); }
+
+/* 试卷内的节行 */
+.sec-row, .sec-nm { font-family: var(--serif); color: var(--ink); }
+.sec-row {
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--paper);
+  transition: border-color var(--d-1), background var(--d-1);
+}
+.sec-row:hover { border-color: var(--tan); background: var(--sheet); }
+.sec-pct { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* ---------- 精听 / 阅读作答 ---------- */
+.q-item {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+}
+.q-item.is-answered { border-color: rgba(139, 103, 82, .3); }
+.q-stem {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.q-top { color: var(--ink-3); }
+.q-tok {
+  border-radius: 6px;
+  transition: background var(--d-1), color var(--d-1);
+}
+.q-tok:hover { background: var(--tan-wash); color: var(--tan-deep); }
+.q-tok-hold { background: var(--brass-wash); }
+
+/* 选项：键帽 */
+.opt, .listening-questions .opt, .practice-sheet .opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: var(--r-m);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.55;
+  transition: border-color var(--d-1), background var(--d-1), transform var(--d-1) var(--ease-spring);
+}
+@media (hover: hover) and (pointer: fine) {
+  .opt:hover, .listening-questions .opt:hover { border-color: var(--tan); background: var(--sheet); }
+}
+.opt:active { transform: scale(.995); }
+.opt .opt-k, .listening-questions .opt .opt-k {
+  flex: 0 0 auto;
+  min-width: 24px;
+  padding: 0 5px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.opt .opt-t { flex: 1; min-width: 0; }
+.opt.selected, .opt[aria-pressed="true"] {
+  border-color: rgba(139, 103, 82, .55);
+  background: var(--tan-wash);
+}
+.opt.selected .opt-k, .opt[aria-pressed="true"] .opt-k {
+  background: var(--tan);
+  border-color: var(--tan-deep);
+  color: #FFF7EA;
+}
+.opt.ok, .opt.is-correct, .opt.is-ok {
+  border-color: rgba(47, 104, 70, .45);
+  background: var(--moss-wash);
+}
+.opt.ok .opt-k, .opt.is-correct .opt-k, .opt.is-ok .opt-k {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: #FFF;
+}
+.opt.err, .opt.is-wrong, .opt.is-bad {
+  border-color: rgba(162, 62, 53, .45);
+  background: var(--vermilion-wash);
+}
+.opt.err .opt-k, .opt.is-wrong .opt-k, .opt.is-bad .opt-k {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #FFF;
+}
+
+/* 波形 / 走带 */
+.console {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+}
+.wavebars { color: var(--ink-3); }
+.wavebars .wbar { background: var(--line-strong); border-radius: 2px; }
+.wavebars .wbar.played { background: var(--brass); }
+.wavebars .wbar.active { background: var(--tan-deep); }
+.scrubber-rail { background: var(--paper-deep); border-radius: 99px; }
+.scrubber-fill { background: linear-gradient(90deg, var(--brass), var(--tan-deep)); border-radius: 99px; }
+.scrubber-thumb {
+  background: var(--sheet);
+  border: 2px solid var(--tan);
+  box-shadow: var(--e-1);
+}
+.t-main, .play-circle {
+  background: linear-gradient(180deg, var(--tan), var(--tan-deep));
+  color: #F8ECDC;
+  border-radius: 50%;
+  box-shadow: var(--e-1);
+}
+.t-circle, .t-loop {
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  color: var(--ink-2);
+  border-radius: var(--r-full);
+}
+
+/* 听力稿 */
+.transcript, .transcript-feed {
+  background: var(--paper);
+  border-radius: var(--r-m);
+}
+.t-line {
+  border-radius: 8px;
+  color: var(--ink-2);
+  transition: background var(--d-1), color var(--d-1);
+}
+.t-line.is-current {
+  background: var(--tan-wash);
+  color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--tan);
+}
+.t-en { font-family: var(--serif); font-size: 15px; line-height: 1.7; }
+.t-zh { color: var(--ink-3); }
+.t-meta { color: var(--ink-3); font-size: var(--fs-micro); font-variant-numeric: tabular-nums; }
+
+/* 阅读作答 */
+.passage-card, .passage-body {
+  background: var(--sheet);
+  border-radius: var(--r-l);
+}
+.passage-title { font-family: var(--serif); font-weight: 700; color: var(--ink); }
+.passage-src { color: var(--ink-3); font-size: var(--fs-micro); }
+.passage-body p { font-family: var(--serif); font-size: 16px; line-height: 1.95; color: var(--ink); }
+.gap-chip, .gap-chipbutton, .gap-options .chip {
+  border-radius: 8px;
+  border: 1px dashed var(--line-strong);
+  background: var(--paper);
+  color: var(--tan-deep);
+  font-weight: 700;
+}
+.gap-chip.is-filled {
+  border-style: solid;
+  border-color: rgba(139, 103, 82, .5);
+  background: var(--tan-wash);
+}
+.cloze-split .card { background: var(--sheet); }
+.practice-review-actions {
+  border-top: 1px solid var(--line);
+  background: var(--sheet);
+}
+
+/* 手写工具条 */
+.listening-canvas-bar, .pen-dock, .canvas-tools {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  box-shadow: var(--e-1);
+}
+.reader-tool-btn {
+  border-radius: var(--r-m);
+  color: var(--reader-text, var(--ink-2));
+}
+.canvas-tool {
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+}
+/* 只在「真能悬停」的设备上给 hover 底色：触屏/手写笔点完会一直粘住，看着像没取消 */
+@media (hover: hover) and (pointer: fine) {
+  .reader-tool-btn:hover { background: var(--reader-soft, var(--paper-deep)); color: var(--reader-accent, var(--tan-deep)); }
+  .canvas-tool:hover { background: var(--paper-deep); color: var(--tan-deep); }
+}
+.reader-tool-btn[aria-pressed="true"], .canvas-tool[aria-pressed="true"] {
+  background: var(--tan-wash);
+  color: var(--tan-deep);
+}
+
+/* ---------- 错题本 ---------- */
+.mistake-book-view { color: var(--ink); }
+.mistake-toolbar { border-bottom: 1px solid var(--line); }
+.mistake-search {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--sheet);
+  color: var(--ink);
+}
+.mistake-search:focus-within { border-color: var(--tan); box-shadow: 0 0 0 3px rgba(139, 103, 82, .12); }
+.mistake-filters .seg, .mistake-toolbar .seg { background: var(--paper-deep); border-color: var(--line); }
+.mistake-card-list > * {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--e-1);
+}
+.mistake-verdict { font-weight: 700; }
+.mistake-reason {
+  border-left: 3px solid var(--brass);
+  background: var(--paper);
+  border-radius: 0 var(--r-s) var(--r-s) 0;
+  padding: 8px 12px;
+  color: var(--ink-2);
+}
+.mistake-note {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.mistake-mastered { color: var(--moss); }
+.mistake-empty-copy .t { font-family: var(--serif); }
+.mistake-empty-art { opacity: .9; }
+
+/* ---------- 阅读器外壳（遵循 --reader-* 纸色令牌） ---------- */
+.reader-shell {
+  background: var(--reader-bg, var(--paper));
+  color: var(--reader-text, var(--ink));
+}
+.reader-running-head {
+  background: var(--reader-bg, var(--paper));
+  color: var(--reader-muted, var(--ink-3));
+  border-color: var(--reader-line, var(--line));
+}
+html:not([data-ywd-preview]) .reader-overlay-top,
+.reader-overlay-bottom {
+  background: var(--reader-surface, color-mix(in srgb, var(--sheet) 88%, transparent));
+  color: var(--reader-text, var(--ink));
+  border-color: var(--reader-line, var(--line));
+  backdrop-filter: blur(10px);
+}
+.reader-menu-row, .reader-menu-actions { color: var(--ink-2); }
+.reader-paste-dialog { background: var(--sheet); border-radius: var(--r-xl); box-shadow: var(--e-3); }
+.reader-paste-area, .reader-paste-dialog input {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  color: var(--ink);
+}
+.reading-citation-banner {
+  background: var(--brass-wash);
+  border: 1px solid rgba(154, 122, 95, .35);
+  border-radius: var(--r-m);
+  color: var(--brass-deep);
+}
+.reading-citation-quote { font-family: var(--serif); color: var(--ink); }
+
+/* ---------- 顶栏细节 ---------- */
+.hdr-title, .cab-title { font-family: var(--serif); }
+.paper-title { font-family: var(--serif); font-weight: 700; }
+
+/* ---------- 暗色兜底 ---------- */
+:root[data-theme="dark"] .opt,
+:root[data-theme="dark"] .sec-row,
+:root[data-theme="dark"] .q-item,
+:root[data-theme="dark"] .paper-card,
+:root[data-theme="dark"] .console,
+:root[data-theme="dark"] .passage-card {
+  background: var(--sheet);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .fold-box .fold-meta b { color: var(--ink); }
+
+/* ---------- 选项键帽：压过内联与嵌套选择器 ---------- */
+.listening-questions button.opt,
+.practice-sheet button.opt,
+button.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(27, 26, 24, .04);
+  transition: border-color 100ms, background 100ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .listening-questions button.opt:hover,
+  button.opt:hover { border-color: var(--tan); background: var(--sheet); box-shadow: 0 2px 6px rgba(27, 26, 24, .07); }
+}
+button.opt .opt-k,
+.listening-questions button.opt .opt-k {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  color: var(--ink-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+button.opt.selected { background: var(--tan-wash); border-color: rgba(139, 103, 82, .55); }
+button.opt.selected .opt-k { background: var(--tan); border-color: var(--tan-deep); color: #FFF7EA; }
+button.opt.ok { background: var(--moss-wash); border-color: rgba(47, 104, 70, .45); color: var(--ink); }
+button.opt.ok .opt-k { background: var(--moss); border-color: var(--moss); color: #FFF; }
+button.opt.err { background: var(--vermilion-wash); border-color: rgba(162, 62, 53, .45); color: var(--ink); }
+button.opt.err .opt-k { background: var(--vermilion); border-color: var(--vermilion); color: #FFF; }
+
+/* 切换答案时立即着色，只让字母键帽动，避免在整行题文上逐帧重绘。 */
+button.opt.listening-opt { transition: none; }
+button.opt.listening-opt:not(:disabled):active { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  button.listening-opt:not([aria-disabled="true"]):active .opt-k { transform: scale(.9); }
+  button.listening-opt.selected .opt-k { animation: listening-pick 120ms ease-out; }
+}
+@keyframes listening-pick {
+  from { transform: scale(.9); }
+  to { transform: scale(1); }
+}
+
+/* 选项文案：正文字号，去掉密集虚线干扰 */
+button.opt .opt-t.r-para-ink { font-family: var(--sans); font-size: 14.5px; line-height: 1.6; }
+
+/* 题目卡之间的分隔更清楚 */
+.q-item + .q-item { margin-top: 12px; }
+.q-item { padding: 16px 18px; }
+.q-stem { margin-top: 6px; }
+
+/* 画布有自己的书写边距，题卡顶边与右侧播放器对齐。 */
+.split > .listening-question-pane[data-canvas-viewport] {
+  padding-inline: 2px;
+  padding-top: 4px;
+}
+
+/* 右栏首卡被截断：给作答区顶部留白 */
+.practice-sheet, .listening-canvas-bar + * { scroll-margin-top: 12px; }

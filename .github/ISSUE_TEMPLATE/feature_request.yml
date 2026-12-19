@@ -1,0 +1,24 @@
+name: 新功能建议
+description: 希望增加或改进的功能
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题 *
+      description: 先说使用场景：你在什么情况下被什么卡住了。
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你的设想 *
+      description: 你希望它怎么工作。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 其他尝试
+      description: 现在是怎么绕过去的，或者别的应用是怎么做的。
